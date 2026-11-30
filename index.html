@@ -496,7 +496,7 @@
       <div class="rounded-xl bg-slate-950/80 border border-slate-800 p-3.5 space-y-1.5 text-xs text-slate-200">
         <div class="font-bold text-blue-300">1. Soggetti chiamati a rispondere (Art. 167/9)</div>
         <p class="text-slate-300 leading-relaxed">
-          Si applica al <strong>proprietario del veicolo</strong> e al <strong>committente di trasporto</strong> eseguito per suo conto esclusivo, con la <strong>stessa sanzione pecuniaria</strong> prevista per il conducente in relazione al comma violato, con richiamo al verbale contestato al conducente.
+          Si applica al <strong>proprietario del veicolo</strong> e al <strong>committente di trasporto</strong> eseguito per suo conto esclusivo, con la <strong>stessa sanzione pecuniaria</strong> prevista per il conducente in relazione al comma violato, con richiamo al verbale contestato al conducente. Se il conducente è un soggetto diverso dal proprietario, il verbale al proprietario si applica in via ordinaria (salvo i casi esclusi sotto).
         </p>
       </div>
 
@@ -525,7 +525,7 @@
       <!-- Sezione Quiz Nascosta di Default -->
       <div id="quiz1679Panel" class="hidden rounded-xl bg-slate-950/90 border border-blue-800/70 p-3.5 space-y-3.5 text-xs">
         <div class="flex items-center justify-between border-b border-slate-800 pb-2">
-          <span class="font-bold text-blue-300">Quiz rapido secondo verbale (Art. 167/9)</span>
+          <span class="font-bold text-blue-300">Quiz guidato secondo verbale (Art. 167/9)</span>
           <button type="button" onclick="reset1679Quiz()"
             class="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700">
             Azzera risposte
@@ -538,68 +538,87 @@
             Rispondi ai quesiti per avere l'esito
           </div>
           <div id="verdictTitle" class="text-sm font-bold text-white">
-            Seleziona una o più opzioni qui sotto
+            Parti dalla domanda 1 sul conducente e sul proprietario
           </div>
           <p id="verdictDesc" class="text-xs text-slate-300 leading-relaxed">
-            Il sistema ti indicherà se procedere o meno con il secondo verbale.
+            Il sistema ti indicherà in modo puntuale se fare o meno il secondo verbale al proprietario, al committente o la segnalazione alla Regione.
           </p>
-          <div id="verdictExtra" class="hidden pt-1"></div>
+          <div id="verdictExtra" class="hidden pt-1 space-y-2"></div>
         </div>
 
-        <!-- Q1 -->
+        <!-- Q1: Conducente = Proprietario? -->
         <div class="space-y-2 pt-1">
-          <div class="font-bold text-slate-100">1. Alla guida c'è il titolare (ditta individuale) o un socio del proprietario?</div>
+          <div class="font-bold text-slate-100">1. Il conducente è il proprietario del veicolo?</div>
           <div class="grid grid-cols-2 gap-2">
             <button type="button" id="q1Yes" onclick="setQ1('yes')"
               class="seg-btn py-2 px-3 rounded-lg border border-slate-700 bg-slate-900 text-xs font-bold">
-              SÌ (Socio o Titolare)
+              SÌ (Guida il proprietario)
             </button>
             <button type="button" id="q1No" onclick="setQ1('no')"
               class="seg-btn py-2 px-3 rounded-lg border border-slate-700 bg-slate-900 text-xs font-bold">
-              NO (Autista / Terzo)
+              NO (Guida un altro soggetto)
             </button>
           </div>
         </div>
 
-        <!-- Q2 -->
-        <div class="space-y-2 pt-2 border-t border-slate-800/80">
-          <div class="font-bold text-slate-100">2. Che forma giuridica ha il proprietario del veicolo?</div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        <!-- Q2: Forma giuridica del proprietario -->
+        <div id="q2Block" class="space-y-2 pt-2 border-t border-slate-800/80">
+          <div class="font-bold text-slate-100">2. Che soggetto / forma giuridica è il proprietario?</div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <button type="button" id="q2Ditta" onclick="setQ2('ditta')"
+              class="seg-btn py-2 px-2.5 rounded-lg border border-slate-700 bg-slate-900 text-xs font-bold text-left">
+              Persona fisica / Ditta ind.
+            </button>
             <button type="button" id="q2Persone" onclick="setQ2('persone')"
-              class="seg-btn py-2 px-3 rounded-lg border border-slate-700 bg-slate-900 text-xs font-bold text-left">
-              S.A.S., S.N.C., S.S. o Ditta individuale
+              class="seg-btn py-2 px-2.5 rounded-lg border border-slate-700 bg-slate-900 text-xs font-bold text-left">
+              Soc. persone (S.A.S., S.N.C., S.S.)
             </button>
             <button type="button" id="q2Capitali" onclick="setQ2('capitali')"
-              class="seg-btn py-2 px-3 rounded-lg border border-slate-700 bg-slate-900 text-xs font-bold text-left">
-              S.A.P.A., S.P.A., S.R.L. o Coop. p.a.
+              class="seg-btn py-2 px-2.5 rounded-lg border border-slate-700 bg-slate-900 text-xs font-bold text-left">
+              Soc. capitali / Coop. p.a.
             </button>
           </div>
         </div>
 
-        <!-- Q3 -->
-        <div class="space-y-2 pt-2 border-t border-slate-800/80">
-          <div class="font-bold text-slate-100">3. Il trasporto è per conto esclusivo di un committente?</div>
+        <!-- Q3: Se società di persone, guida un socio? -->
+        <div id="q3Block" class="space-y-2 pt-2 border-t border-slate-800/80">
+          <div class="font-bold text-slate-100">3. Se il proprietario è una società di persone, alla guida c'è un socio?</div>
           <div class="grid grid-cols-2 gap-2">
             <button type="button" id="q3Yes" onclick="setQ3('yes')"
               class="seg-btn py-2 px-3 rounded-lg border border-slate-700 bg-slate-900 text-xs font-bold">
-              SÌ (C'è committente)
+              SÌ (Guida un socio)
             </button>
             <button type="button" id="q3No" onclick="setQ3('no')"
+              class="seg-btn py-2 px-3 rounded-lg border border-slate-700 bg-slate-900 text-xs font-bold">
+              NO (Autista / non socio)
+            </button>
+          </div>
+        </div>
+
+        <!-- Q4: Committente -->
+        <div class="space-y-2 pt-2 border-t border-slate-800/80">
+          <div class="font-bold text-slate-100">4. Il trasporto è per conto esclusivo di un committente?</div>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" id="q4Yes" onclick="setQ4('yes')"
+              class="seg-btn py-2 px-3 rounded-lg border border-slate-700 bg-slate-900 text-xs font-bold">
+              SÌ (C'è committente)
+            </button>
+            <button type="button" id="q4No" onclick="setQ4('no')"
               class="seg-btn py-2 px-3 rounded-lg border border-slate-700 bg-slate-900 text-xs font-bold">
               NO / Non rilevato
             </button>
           </div>
         </div>
 
-        <!-- Q4 -->
+        <!-- Q5: Regione / Tassa circolazione -->
         <div class="space-y-2 pt-2 border-t border-slate-800/80">
-          <div class="font-bold text-slate-100">4. Il carico supera la portata della tassa di circolazione (tassa &le; 11 t)?</div>
+          <div class="font-bold text-slate-100">5. Il carico supera la portata della tassa di circolazione (tassa &le; 11 t)?</div>
           <div class="grid grid-cols-2 gap-2">
-            <button type="button" id="q4Yes" onclick="setQ4('yes')"
+            <button type="button" id="q5Yes" onclick="setQ5('yes')"
               class="seg-btn py-2 px-3 rounded-lg border border-slate-700 bg-slate-900 text-xs font-bold">
               SÌ (Segnalare Regione)
             </button>
-            <button type="button" id="q4No" onclick="setQ4('no')"
+            <button type="button" id="q5No" onclick="setQ5('no')"
               class="seg-btn py-2 px-3 rounded-lg border border-slate-700 bg-slate-900 text-xs font-bold">
               NO / Tassa &gt; 11 t
             </button>
@@ -630,6 +649,8 @@
   </div>
 
   <script>
+    const REGIONE_FRASE = "La seguente violazione comporterà la segnalazione alla Regione per l'applicazione delle eventuali sanzioni previste dal punto 6 della tabella annessa L. 27/1978";
+
     // Stato globale dell'applicativo
     const state = {
       vehicleType: 'gt10',       // 'gt10' | 'le10' | 'complesso'
@@ -642,10 +663,11 @@
     // Stato questionario 167/9
     const quiz1679 = {
       open: false,
-      q1: null, // 'yes' | 'no'
-      q2: null, // 'persone' | 'capitali'
-      q3: null, // 'yes' | 'no'
-      q4: null  // 'yes' | 'no'
+      q1: null, // 'yes' (conducente = proprietario) | 'no' (conducente diverso dal proprietario)
+      q2: null, // 'ditta' | 'persone' | 'capitali'
+      q3: null, // 'yes' (guida un socio) | 'no' (non guida un socio)
+      q4: null, // 'yes' | 'no' (committente)
+      q5: null  // 'yes' | 'no' (regione)
     };
 
     function open1679Modal() {
@@ -683,6 +705,7 @@
 
     function setQ2(val) {
       quiz1679.q2 = quiz1679.q2 === val ? null : val;
+      document.getElementById('q2Ditta').classList.toggle('active', quiz1679.q2 === 'ditta');
       document.getElementById('q2Persone').classList.toggle('active', quiz1679.q2 === 'persone');
       document.getElementById('q2Capitali').classList.toggle('active', quiz1679.q2 === 'capitali');
       evaluate1679Quiz();
@@ -702,15 +725,27 @@
       evaluate1679Quiz();
     }
 
+    function setQ5(val) {
+      quiz1679.q5 = quiz1679.q5 === val ? null : val;
+      document.getElementById('q5Yes').classList.toggle('active', quiz1679.q5 === 'yes');
+      document.getElementById('q5No').classList.toggle('active', quiz1679.q5 === 'no');
+      evaluate1679Quiz();
+    }
+
     function reset1679Quiz() {
       quiz1679.q1 = null;
       quiz1679.q2 = null;
       quiz1679.q3 = null;
       quiz1679.q4 = null;
-      ['q1Yes', 'q1No', 'q2Persone', 'q2Capitali', 'q3Yes', 'q3No', 'q4Yes', 'q4No'].forEach(id => {
+      quiz1679.q5 = null;
+      ['q1Yes', 'q1No', 'q2Ditta', 'q2Persone', 'q2Capitali', 'q3Yes', 'q3No', 'q4Yes', 'q4No', 'q5Yes', 'q5No'].forEach(id => {
         document.getElementById(id).classList.remove('active');
       });
       evaluate1679Quiz();
+    }
+
+    function copyRegionePhrase() {
+      copyToClipboard(`«${REGIONE_FRASE}»`, 'Dicitura Regione copiata');
     }
 
     function evaluate1679Quiz() {
@@ -720,69 +755,92 @@
       const desc = document.getElementById('verdictDesc');
       const extra = document.getElementById('verdictExtra');
 
-      const { q1, q2, q3, q4 } = quiz1679;
-      const committenteNote = q3 === 'yes'
-        ? ' • Inoltre: redigere/verificare il verbale nei confronti del COMMITTENTE per conto esclusivo, richiamando il verbale al conducente.'
+      const { q1, q2, q3, q4, q5 } = quiz1679;
+      const committenteNote = q4 === 'yes'
+        ? ' • COMMITTENTE: FARE anche il verbale nei confronti del committente per conto esclusivo, richiamando il verbale al conducente.'
         : '';
-      const regioneHtml = q4 === 'yes'
-        ? `<div class="rounded-lg bg-amber-950/60 border border-amber-700/70 p-2.5 text-[11px] text-amber-200 leading-relaxed">
-            <strong>Dicitura Regione (tassa circolazione):</strong> «La seguente violazione comporterà la segnalazione alla Regione per l'applicazione delle eventuali sanzioni previste dal punto 6 della tabella annessa L. 27/1978»
+      const regioneHtml = q5 === 'yes'
+        ? `<div class="rounded-lg bg-amber-950/60 border border-amber-700/70 p-2.5 text-[11px] text-amber-200 leading-relaxed space-y-2">
+            <div><strong>Dicitura Regione (tassa circolazione):</strong> «${REGIONE_FRASE}»</div>
+            <button type="button" onclick="copyRegionePhrase()"
+              class="px-2.5 py-1 rounded bg-amber-600 hover:bg-amber-500 text-slate-950 font-bold text-[11px] transition">
+              Copia dicitura Regione
+            </button>
            </div>`
         : '';
 
-      if (!q1 && !q2 && !q3 && !q4) {
+      if (!q1 && !q2 && !q3 && !q4 && !q5) {
         box.className = 'rounded-xl bg-slate-900 border border-slate-700 p-3 space-y-1.5';
         badge.className = 'text-[11px] font-extrabold uppercase tracking-wider text-blue-300';
         badge.textContent = 'Rispondi ai quesiti per avere l\'esito';
-        title.textContent = 'Seleziona una o più opzioni qui sotto';
-        desc.textContent = 'Il sistema ti indicherà se procedere o meno con il secondo verbale.';
+        title.textContent = 'Parti dalla domanda 1 sul conducente e sul proprietario';
+        desc.textContent = 'Il sistema ti indicherà in modo puntuale se fare o meno il secondo verbale al proprietario, al committente o la segnalazione alla Regione.';
         extra.classList.add('hidden');
         extra.innerHTML = '';
         return;
       }
 
-      let doOwnerVerbale = null;
+      let doOwnerVerbale = null; // true = fare, false = non fare, null = da completare
       let reason = '';
 
-      if (q1 === 'yes') {
-        if (q2 === 'persone') {
+      if (q1 === 'no') {
+        // Conducente diverso dal proprietario: in via ordinaria va contestato al proprietario ex art. 167/9
+        doOwnerVerbale = true;
+        reason = 'Il conducente NON è il proprietario: il verbale al proprietario ex art. 167/9 va FATTO (stessa sanzione pecuniaria del comma violato e richiamo al verbale al conducente).';
+      } else if (q1 === 'yes') {
+        // Conducente = proprietario: dipende dalla forma giuridica e dall'eventuale socio
+        if (q2 === 'ditta') {
           doOwnerVerbale = false;
-          reason = 'Alla guida c\'è un socio di S.A.S., S.N.C., S.S. o titolare di ditta individuale: NON va contestato al proprietario ex art. 167/9.';
+          reason = 'Guida il proprietario (persona fisica / ditta individuale): NON fare un secondo verbale al proprietario.';
         } else if (q2 === 'capitali') {
           doOwnerVerbale = true;
-          reason = 'Il proprietario è una società di capitali o cooperativa (S.A.P.A., S.P.A., S.R.L., Coop. p.a.): VA SEMPRE contestato al proprietario con richiamo al verbale al conducente.';
+          reason = 'Proprietario società di capitali o cooperativa (S.A.P.A., S.P.A., S.R.L., Coop. p.a.): FARE il verbale al proprietario con richiamo al verbale al conducente.';
+        } else if (q2 === 'persone') {
+          if (q3 === 'yes') {
+            doOwnerVerbale = false;
+            reason = 'Proprietario società di persone (S.A.S., S.N.C., S.S.) e alla guida c\'è un socio: NON va contestato al proprietario ex art. 167/9.';
+          } else if (q3 === 'no') {
+            doOwnerVerbale = true;
+            reason = 'Alla guida NON c\'è un socio (es. autista/dipendente): FARE il verbale al proprietario ex art. 167/9 con richiamo al verbale al conducente.';
+          } else {
+            doOwnerVerbale = null;
+            reason = 'Proprietario società di persone: rispondi alla domanda 3 per verificare se alla guida c\'è un socio.';
+          }
         } else {
           doOwnerVerbale = null;
-          reason = 'Conduce un socio/titolare: seleziona al punto 2 la forma giuridica del proprietario.';
+          reason = 'Il conducente coincide con il proprietario: seleziona alla domanda 2 la forma giuridica del proprietario.';
         }
-      } else if (q1 === 'no') {
-        doOwnerVerbale = true;
-        reason = 'Non conduce il socio/titolare: si applica al proprietario ex art. 167/9 con stessa sanzione pecuniaria del comma violato e richiamo al verbale al conducente.';
-      } else if (q2 === 'persone') {
-        doOwnerVerbale = null;
-        reason = 'Hai indicato S.A.S./S.N.C./S.S./Ditta individuale: se alla guida c\'è il socio o il titolare NON va fatto il secondo verbale al proprietario.';
-      } else if (q2 === 'capitali') {
-        doOwnerVerbale = true;
-        reason = 'Per società di capitali o cooperative (S.A.P.A., S.P.A., S.R.L., Coop. p.a.) il verbale al proprietario va sempre redatto.';
+      } else {
+        // Q1 non ancora compilata
+        if (q2 === 'capitali') {
+          doOwnerVerbale = true;
+          reason = 'Per società di capitali o cooperative (S.A.P.A., S.P.A., S.R.L., Coop. p.a.) il verbale al proprietario va sempre redatto (conferma anche la domanda 1).';
+        } else if (q2 === 'persone' && q3 === 'yes') {
+          doOwnerVerbale = false;
+          reason = 'Se il veicolo è di una società di persone (S.A.S., S.N.C., S.S.) ed è condotto da un socio NON va contestato al proprietario.';
+        } else {
+          doOwnerVerbale = null;
+          reason = 'Seleziona alla domanda 1 se il conducente è o no il proprietario del veicolo.';
+        }
       }
 
       if (doOwnerVerbale === false) {
         box.className = 'rounded-xl bg-rose-950/50 border border-rose-700/80 p-3 space-y-1.5';
         badge.className = 'text-[11px] font-extrabold uppercase tracking-wider text-rose-300';
         badge.textContent = 'Esito Proprietario: NON FARE IL SECONDO VERBALE';
-        title.textContent = 'Nessun secondo verbale al proprietario (socio / titolare)';
+        title.textContent = 'Nessun secondo verbale al proprietario';
         desc.textContent = reason + committenteNote;
       } else if (doOwnerVerbale === true) {
         box.className = 'rounded-xl bg-emerald-950/50 border border-emerald-700/80 p-3 space-y-1.5';
         badge.className = 'text-[11px] font-extrabold uppercase tracking-wider text-emerald-300';
-        badge.textContent = 'Esito: FARE IL VERBALE EX ART. 167/9';
+        badge.textContent = 'Esito Proprietario: FARE IL VERBALE EX ART. 167/9';
         title.textContent = 'Redigere il verbale aggiuntivo ai sensi dell\'art. 167/9 C.d.S.';
         desc.textContent = reason + committenteNote;
       } else {
         box.className = 'rounded-xl bg-blue-950/40 border border-blue-700/70 p-3 space-y-1.5';
         badge.className = 'text-[11px] font-extrabold uppercase tracking-wider text-blue-300';
         badge.textContent = 'Verifica in corso';
-        title.textContent = q3 === 'yes' ? 'Valutazione proprietario in corso • Committente: SÌ' : 'Completa il punto 2 per l\'esito sul proprietario';
+        title.textContent = q4 === 'yes' ? 'Valutazione proprietario in corso • Committente: SÌ' : 'Completa le domande per l\'esito sul proprietario';
         desc.textContent = reason + committenteNote;
       }
 
