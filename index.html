@@ -2,831 +2,1098 @@
 <html lang="it">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#0f172a" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Art. 167 C.d.S." />
+  <meta name="theme-color" content="#0f172a" />
   <title>Sovraccarico+ | Art. 167 C.d.S.</title>
+  <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    :root {
-      --bg: #0b1120;
-      --surface: #111827;
-      --surface-2: #1e293b;
-      --border: #334155;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-2: #22c55e;
-      --warn: #f59e0b;
-      --danger: #ef4444;
-      --radius: 14px;
-    }
-
-    * {
-      box-sizing: border-box;
+    /* Font di sistema nitido e leggibile su iOS e Android */
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: #0b1120;
+      color: #f8fafc;
       -webkit-tap-highlight-color: transparent;
     }
 
-    body {
+    /* Rimuove frecce dagli input numerici per pulizia su mobile */
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: linear-gradient(180deg, #0b1120 0%, #0f172a 100%);
-      color: var(--text);
-      line-height: 1.48;
-      min-height: 100vh;
-      padding-bottom: 48px;
+    }
+    input[type="number"] {
+      -moz-appearance: textfield;
     }
 
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: rgba(11, 17, 32, 0.92);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-      padding: 14px 16px;
+    /* Transizioni morbide per pannelli e bottoni */
+    .card-panel {
+      background: linear-gradient(180deg, #162033 0%, #111827 100%);
+      border: 1px solid #263349;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.45);
     }
 
-    .header-inner {
-      max-width: 920px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
+    .seg-btn {
+      transition: all 0.18s ease;
     }
 
-    .brand h1 {
-      margin: 0;
-      font-size: 1.15rem;
-      letter-spacing: 0.2px;
+    .seg-btn.active {
+      background-color: #2563eb;
+      color: #ffffff;
+      border-color: #3b82f6;
+      box-shadow: 0 2px 10px rgba(37, 99, 235, 0.45);
     }
 
-    .brand p {
-      margin: 2px 0 0;
-      font-size: 0.8rem;
-      color: var(--muted);
+    .seg-btn-emerald.active {
+      background-color: #059669;
+      color: #ffffff;
+      border-color: #10b981;
+      box-shadow: 0 2px 10px rgba(5, 150, 105, 0.45);
     }
 
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      padding: 8px 13px;
-      border-radius: 10px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: transform 0.08s ease, background 0.15s ease, border-color 0.15s ease;
-    }
-
-    .btn:active {
-      transform: scale(0.98);
-    }
-
-    .btn-167-9 {
-      background: rgba(56, 189, 248, 0.16);
-      border-color: var(--accent);
-      color: #e0f2fe;
-    }
-
-    .btn-167-9:hover {
-      background: rgba(56, 189, 248, 0.26);
-    }
-
-    .badge-offline {
-      font-size: 0.75rem;
-      padding: 4px 8px;
-      border-radius: 999px;
-      background: rgba(34, 197, 94, 0.15);
-      color: #86efac;
-      border: 1px solid rgba(34, 197, 94, 0.35);
-      font-weight: 600;
-    }
-
-    main {
-      max-width: 920px;
-      margin: 18px auto 0;
-      padding: 0 16px;
-      display: grid;
-      gap: 16px;
-    }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-    }
-
-    .card h2 {
-      margin: 0 0 12px;
-      font-size: 1rem;
-      color: #e2e8f0;
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-    }
-
-    label {
-      display: block;
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin-bottom: 5px;
-      font-weight: 500;
-    }
-
-    select, input[type="number"], input[type="text"] {
-      width: 100%;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--text);
-      padding: 10px 11px;
-      border-radius: 10px;
-      font-size: 0.94rem;
-    }
-
-    select:focus, input:focus {
-      outline: none;
-      border-color: var(--accent);
-    }
-
-    .checkbox-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-top: 10px;
-      font-size: 0.88rem;
-      color: #e2e8f0;
-    }
-
-    .checkbox-row input {
-      width: 18px;
-      height: 18px;
-      accent-color: var(--accent);
-    }
-
-    .result-box {
-      background: rgba(15, 23, 42, 0.75);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-    }
-
-    .result-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 10px;
-    }
-
-    .norma-pill {
-      display: inline-block;
-      background: rgba(56, 189, 248, 0.16);
-      color: #7dd3fc;
-      border: 1px solid rgba(56, 189, 248, 0.4);
-      padding: 4px 10px;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 0.85rem;
-    }
-
-    .importi-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 10px;
-      margin: 12px 0;
-    }
-
-    .importo-card {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px;
-    }
-
-    .importo-card .val {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: #fff;
-    }
-
-    .importo-card .lbl {
-      font-size: 0.75rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .meta-row {
-      display: flex;
-      gap: 14px;
-      flex-wrap: wrap;
-      font-size: 0.86rem;
-      color: #cbd5e1;
-      margin: 8px 0 12px;
-    }
-
-    .testo-verbale {
-      background: #090e1a;
-      border: 1px solid #1e293b;
-      border-radius: 10px;
-      padding: 12px;
-      font-size: 0.9rem;
-      color: #e2e8f0;
-      white-space: pre-wrap;
-    }
-
-    .note-box {
-      margin-top: 12px;
-      padding: 10px 12px;
-      border-left: 3px solid var(--accent);
-      background: rgba(30, 41, 59, 0.55);
-      border-radius: 0 8px 8px 0;
-      font-size: 0.84rem;
-      color: #cbd5e1;
-    }
-
-    .note-box + .note-box {
-      margin-top: 8px;
-    }
-
-    .copy-btn {
-      margin-top: 10px;
-    }
-
-    /* Modal 167/9? */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(2, 6, 23, 0.78);
-      backdrop-filter: blur(4px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 50;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal {
-      width: 100%;
-      max-width: 680px;
-      max-height: 86vh;
-      overflow-y: auto;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
-    }
-
-    .modal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 10px;
-      margin-bottom: 14px;
-    }
-
-    .modal-header h3 {
-      margin: 0;
-      font-size: 1.05rem;
-    }
-
-    .close-btn {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: 8px;
-      padding: 6px 10px;
-      cursor: pointer;
-      font-weight: 600;
-    }
-
-    .casistica {
-      border: 1px solid var(--border);
-      background: rgba(15, 23, 42, 0.65);
-      border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 12px;
-    }
-
-    .casistica h4 {
-      margin: 0 0 6px;
-      font-size: 0.94rem;
-      color: var(--accent);
-    }
-
-    .casistica ul {
-      margin: 6px 0 0;
-      padding-left: 18px;
-      font-size: 0.87rem;
-      color: #e2e8f0;
-    }
-
-    .casistica li {
-      margin-bottom: 4px;
-    }
-
-    .tag-si {
-      color: #86efac;
-      font-weight: 700;
-    }
-
-    .tag-no {
-      color: #fca5a5;
-      font-weight: 700;
-    }
-
-    footer {
-      max-width: 920px;
-      margin: 24px auto 0;
-      padding: 0 16px;
-      text-align: center;
-      font-size: 0.82rem;
-      color: var(--muted);
+    .mono-num {
+      font-variant-numeric: tabular-nums;
     }
   </style>
 </head>
-<body>
-  <header>
-    <div class="header-inner">
-      <div class="brand">
-        <h1>Sovraccarico+ | Art. 167 C.d.S.</h1>
-        <p>Prontuario operativo e calcolo eccedenze di massa — Offline ready</p>
+<body class="min-h-screen pb-14">
+
+  <!-- Intestazione Fissa Operativa -->
+  <header class="sticky top-0 z-30 bg-slate-950/90 backdrop-blur-md border-b border-slate-800 px-4 py-3">
+    <div class="max-w-2xl mx-auto flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-blue-600 flex items-center justify-center shadow-lg shadow-blue-600/30 shrink-0">
+          <!-- Icona Bilancia / Carico SVG -->
+          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m-7-4h14M5 8l3 6H2l3-6zm14 0l3 6h-6l3-6zM5 8h14" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold tracking-tight text-white leading-tight">
+            Sovraccarico<span class="text-blue-400">+</span> <span class="text-slate-400 font-normal text-sm">| Art. 167 C.d.S.</span>
+          </h1>
+          <p class="text-[11px] text-slate-400">Calcolo legale § 167.A – 167.F • Elaborazione locale offline</p>
+        </div>
       </div>
-      <div class="header-actions">
-        <button type="button" class="btn btn-167-9" id="btn1679" aria-haspopup="dialog" aria-controls="modal1679">
+      <div class="flex items-center gap-1.5">
+        <button type="button" onclick="open1679Modal()" title="Casistiche Art. 167 comma 9 C.d.S."
+          class="text-xs font-bold px-2.5 py-2 rounded-lg bg-blue-950/80 hover:bg-blue-900 text-blue-300 border border-blue-700/70 active:scale-95 transition">
           167/9?
         </button>
-        <span class="badge-offline" id="statusBadge">Offline OK</span>
+        <button type="button" onclick="loadPresetExample()" title="Carica esempio ufficiale § 167.B5"
+          class="text-xs font-medium px-2.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 active:scale-95 transition">
+          Test §167
+        </button>
+        <button type="button" onclick="resetForm()" title="Azzera tutti i campi"
+          class="text-xs font-medium px-2.5 py-2 rounded-lg bg-slate-800 hover:bg-rose-950/70 text-slate-300 hover:text-rose-300 border border-slate-700 active:scale-95 transition">
+          Azzera
+        </button>
       </div>
     </div>
   </header>
 
-  <main>
-    <section class="card">
-      <h2>Parametri di accertamento</h2>
-      <div class="grid-2">
-        <div>
-          <label for="voceSelect">Voce / Fattispecie Art. 167 C.d.S.</label>
-          <select id="voceSelect"></select>
-        </div>
+  <!-- Contenuto Principale -->
+  <main class="max-w-2xl mx-auto px-3 sm:px-4 pt-4 space-y-4">
 
-        <div>
-          <label for="massaCarta">Massa max carta di circolazione (t)</label>
-          <input type="number" id="massaCarta" step="0.01" min="0" value="40.00" />
-        </div>
+    <!-- SEZIONE 1: INQUADRAMENTO VEICOLO E FONTE DI PROVA -->
+    <section class="card-panel rounded-2xl p-4 space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="text-xs font-bold uppercase tracking-wider text-blue-400">1. Inquadramento Veicolo e Accertamento</h2>
+        <span id="badgeNorma" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-blue-950 text-blue-300 border border-blue-800">
+          Art. 167 c. 2
+        </span>
+      </div>
 
-        <div>
-          <label for="massaRilevata">Massa accertata / rilevata (t)</label>
-          <input type="number" id="massaRilevata" step="0.01" min="0" value="42.50" />
-        </div>
-
-        <div>
-          <label for="tolleranzaPct">Tolleranza applicata (%)</label>
-          <input type="number" id="tolleranzaPct" step="0.1" min="0" value="5" />
+      <!-- Tipologia Veicolo -->
+      <div>
+        <label class="block text-xs font-medium text-slate-300 mb-1.5">Tipologia Veicolo / Regime Sanzionatorio</label>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2" id="vehicleTypeGroup">
+          <button type="button" data-val="gt10" onclick="setVehicleType('gt10')"
+            class="seg-btn active p-3 rounded-xl border border-slate-700 bg-slate-900/80 text-left">
+            <div class="text-xs font-bold">Isolato &gt; 10 t</div>
+            <div class="text-[11px] opacity-80 mt-0.5">Art. 167 c. 2 / 2-bis (a t)</div>
+          </button>
+          <button type="button" data-val="le10" onclick="setVehicleType('le10')"
+            class="seg-btn p-3 rounded-xl border border-slate-700 bg-slate-900/80 text-left">
+            <div class="text-xs font-bold">Isolato &le; 10 t</div>
+            <div class="text-[11px] opacity-80 mt-0.5">Art. 167 c. 3 / 3-bis (a %)</div>
+          </button>
+          <button type="button" data-val="complesso" onclick="setVehicleType('complesso')"
+            class="seg-btn p-3 rounded-xl border border-slate-700 bg-slate-900/80 text-left">
+            <div class="text-xs font-bold">Complesso Veicolare</div>
+            <div class="text-[11px] opacity-80 mt-0.5">Autotreno / Autoarticolato</div>
+          </button>
         </div>
       </div>
 
-      <div class="grid-2" style="margin-top: 12px;">
-        <div>
-          <label for="strumentoInput">Strumento di prova (§ 167.A)</label>
-          <input type="text" id="strumentoInput" value="pesa pubblica omologata / strumento idoneo" />
+      <!-- Calcolatore Guidato Complessi Veicolari (§ 167.A) -->
+      <div id="complexHelperBox" class="hidden rounded-xl bg-slate-950/90 border border-blue-800/60 p-3.5 space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold text-blue-300">Calcolatore Massa Complesso (§ 167.A)</span>
+          <span class="text-[10px] text-slate-400">Arrotonda ogni valore ai 100 kg sup.</span>
         </div>
-        <div>
-          <label for="alimentazioneInput">Alimentazione / Motrice (se ricorre)</label>
-          <input type="text" id="alimentazioneInput" value="esclusiva (o doppia) a metano o GPL, elettrica o ibrida" />
+
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" id="btnSubAutotreno" onclick="setComplexSubType('autotreno')"
+            class="seg-btn active py-2 px-3 rounded-lg border border-slate-700 bg-slate-900 text-xs font-semibold">
+            Autotreno (F.2 + F.2)
+          </button>
+          <button type="button" id="btnSubAutoarticolato" onclick="setComplexSubType('autoarticolato')"
+            class="seg-btn py-2 px-3 rounded-lg border border-slate-700 bg-slate-900 text-xs font-semibold">
+            Autoarticolato (G + F.2)
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5 text-xs">
+          <div>
+            <label id="lblMotrice" class="block text-slate-400 mb-1">F.2 Motrice (kg)</label>
+            <input type="number" id="cMotrice" inputmode="numeric" placeholder="es. 18000" oninput="calcComplexMass()"
+              class="w-full rounded-lg bg-slate-900 border border-slate-700 px-3 py-2 text-white font-semibold mono-num focus:outline-none focus:border-blue-500" />
+          </div>
+          <div>
+            <label id="lblTrainato" class="block text-slate-400 mb-1">F.2 Rimorchio (kg)</label>
+            <input type="number" id="cTrainato" inputmode="numeric" placeholder="es. 26000" oninput="calcComplexMass()"
+              class="w-full rounded-lg bg-slate-900 border border-slate-700 px-3 py-2 text-white font-semibold mono-num focus:outline-none focus:border-blue-500" />
+          </div>
+          <div>
+            <label class="block text-slate-400 mb-1">O.1 / O.2 Rimorchiabile (kg)</label>
+            <input type="number" id="cRimorchiabile" inputmode="numeric" placeholder="es. 26000" oninput="calcComplexMass()"
+              class="w-full rounded-lg bg-slate-900 border border-slate-700 px-3 py-2 text-white font-semibold mono-num focus:outline-none focus:border-blue-500" />
+          </div>
+          <div>
+            <label class="block text-slate-400 mb-1">F.3 Complesso Motrice (kg)</label>
+            <input type="number" id="cF3" inputmode="numeric" placeholder="es. 44000" oninput="calcComplexMass()"
+              class="w-full rounded-lg bg-slate-900 border border-slate-700 px-3 py-2 text-white font-semibold mono-num focus:outline-none focus:border-blue-500" />
+          </div>
+        </div>
+        <div id="complexCalcNote" class="text-[11px] text-blue-300 bg-blue-950/50 border border-blue-900/70 rounded-lg px-3 py-2">
+          Inserisci i valori del documento di circolazione per determinare automaticamente la massa ammissibile del complesso.
         </div>
       </div>
 
-      <label class="checkbox-row">
-        <input type="checkbox" id="checkTassaRegione" />
-        <span>Evidenzia segnalazione alla Regione per tassa automobilistica (se portata superata &le; 11 t)</span>
-      </label>
+      <!-- Categoria Internazionale (per Gravità § 167.F) & Fonte di Prova -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1.5">Categoria Internazionale (Campo J)</label>
+          <div class="grid grid-cols-3 gap-1.5" id="catIntlGroup">
+            <button type="button" data-val="N3" onclick="setCatIntl('N3')"
+              class="seg-btn active py-2.5 px-2 rounded-xl border border-slate-700 bg-slate-900/80 text-center">
+              <div class="text-xs font-bold">N3</div>
+              <div class="text-[10px] opacity-75">&gt; 12 t</div>
+            </button>
+            <button type="button" data-val="N2" onclick="setCatIntl('N2')"
+              class="seg-btn py-2.5 px-2 rounded-xl border border-slate-700 bg-slate-900/80 text-center">
+              <div class="text-xs font-bold">N2</div>
+              <div class="text-[10px] opacity-75">3,5 – 12 t</div>
+            </button>
+            <button type="button" data-val="N1" onclick="setCatIntl('N1')"
+              class="seg-btn py-2.5 px-2 rounded-xl border border-slate-700 bg-slate-900/80 text-center">
+              <div class="text-xs font-bold">N1</div>
+              <div class="text-[10px] opacity-75">&le; 3,5 t</div>
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1.5">Fonte di Prova / Tolleranza Legale</label>
+          <div class="grid grid-cols-3 gap-1.5" id="proofSourceGroup">
+            <button type="button" data-val="statica" onclick="setProofSource('statica')"
+              class="seg-btn active py-2.5 px-1.5 rounded-xl border border-slate-700 bg-slate-900/80 text-center">
+              <div class="text-xs font-bold">Statica</div>
+              <div class="text-[10px] text-amber-300 font-semibold">5%</div>
+            </button>
+            <button type="button" data-val="dinamica" onclick="setProofSource('dinamica')"
+              class="seg-btn py-2.5 px-1.5 rounded-xl border border-slate-700 bg-slate-900/80 text-center">
+              <div class="text-xs font-bold">Dinamica</div>
+              <div class="text-[10px] text-amber-300 font-semibold">10%</div>
+            </button>
+            <button type="button" data-val="documenti" onclick="setProofSource('documenti')"
+              class="seg-btn py-2.5 px-1.5 rounded-xl border border-slate-700 bg-slate-900/80 text-center">
+              <div class="text-xs font-bold">Doc. DDT</div>
+              <div class="text-[10px] text-amber-300 font-semibold">5%</div>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Franchigia Ecologica c. 2-bis / c. 3-bis / Complesso >10t alt. -->
+      <div class="rounded-xl bg-slate-900/90 border border-slate-700/80 p-3">
+        <div class="flex items-center justify-between gap-3">
+          <div>
+            <div class="text-xs font-bold text-emerald-400">Alimentazione Alternativa + ESC</div>
+            <div id="ecoSubtext" class="text-[11px] text-slate-400 mt-0.5">
+              Metano, GPL, elettrica o ibrida + controllo stabilità: <strong class="text-slate-200">+1.000 kg (c. 2-bis)</strong>
+            </div>
+          </div>
+          <div class="flex rounded-xl bg-slate-950 p-1 border border-slate-800 shrink-0">
+            <button type="button" id="btnEcoNo" onclick="setEcoBonus(false)"
+              class="seg-btn active px-3.5 py-2 rounded-lg text-xs font-bold border border-transparent">
+              NO
+            </button>
+            <button type="button" id="btnEcoSi" onclick="setEcoBonus(true)"
+              class="seg-btn-emerald px-3.5 py-2 rounded-lg text-xs font-bold text-slate-400 border border-transparent">
+              SÌ
+            </button>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <section class="card" id="outputSection">
-      <div class="result-header">
-        <div>
-          <span class="norma-pill" id="outNorma">CDS art. 167</span>
-          <h2 id="outTitolo" style="margin-top: 8px; margin-bottom: 2px;"></h2>
-        </div>
-        <div id="outFasciaCalcolata" style="font-size: 0.85rem; color: var(--accent); font-weight: 600;"></div>
+    <!-- SEZIONE 2: INSERIMENTO MASSE IN KG -->
+    <section class="card-panel rounded-2xl p-4 space-y-3.5">
+      <div class="flex items-center justify-between">
+        <h2 class="text-xs font-bold uppercase tracking-wider text-blue-400">2. Rilevazione Masse (in chilogrammi)</h2>
+        <span class="text-[11px] text-slate-400">1 t = 1.000 kg</span>
       </div>
 
-      <div class="meta-row">
-        <span id="outTolleranzaT">Tolleranza: —</span>
-        <span id="outMassaUtile">Massa utile: —</span>
-        <span id="outEccedenza">Eccedenza: —</span>
-        <span id="outSanzioniAcc">Sanzioni accessorie: —</span>
-        <span id="outPunti">Punti: —</span>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <!-- Massa Consentita F.2 -->
+        <div class="bg-slate-950/80 border border-slate-700 rounded-xl p-3 focus-within:border-blue-500 transition">
+          <div class="flex items-center justify-between mb-1">
+            <label for="inputMassa" class="text-xs font-bold text-slate-200">Massa Consentita (F.2)</label>
+            <span id="massaTonPreview" class="text-[11px] font-semibold text-blue-400 mono-num">0,0 t</span>
+          </div>
+          <div class="relative flex items-center">
+            <input type="number" id="inputMassa" inputmode="numeric" placeholder="es. 27000" oninput="recalculate()"
+              class="w-full bg-transparent text-2xl font-extrabold text-white mono-num focus:outline-none pr-9" />
+            <span class="absolute right-0 text-xs font-bold text-slate-500">kg</span>
+          </div>
+          <div id="massaRoundInfo" class="text-[11px] text-slate-400 mt-1">
+            Arrotondamento 100 kg sup.: —
+          </div>
+        </div>
+
+        <!-- Massa Accertata / Pesata -->
+        <div class="bg-slate-950/80 border border-slate-700 rounded-xl p-3 focus-within:border-amber-500 transition">
+          <div class="flex items-center justify-between mb-1">
+            <label for="inputPesata" class="text-xs font-bold text-slate-200">Pesata / Massa Accertata</label>
+            <span id="pesataTonPreview" class="text-[11px] font-semibold text-amber-400 mono-num">0,0 t</span>
+          </div>
+          <div class="relative flex items-center">
+            <input type="number" id="inputPesata" inputmode="numeric" placeholder="es. 31000" oninput="recalculate()"
+              class="w-full bg-transparent text-2xl font-extrabold text-white mono-num focus:outline-none pr-9" />
+            <span class="absolute right-0 text-xs font-bold text-slate-500">kg</span>
+          </div>
+          <div id="tolleranzaInfo" class="text-[11px] text-slate-400 mt-1">
+            Tolleranza legale (5%): —
+          </div>
+        </div>
       </div>
 
-      <div class="importi-grid">
-        <div class="importo-card">
-          <div class="val" id="outRidotta30">—</div>
-          <div class="lbl">Riduzione 30% entro 5 gg</div>
+      <!-- Dettagli Opzionali per Verbale (Pieghevole / Rapido) -->
+      <details class="group rounded-xl bg-slate-900/70 border border-slate-800">
+        <summary class="cursor-pointer list-none px-3.5 py-2.5 flex items-center justify-between text-xs font-semibold text-slate-300 select-none">
+          <span>Dettagli opzionali per precompilazione verbale (pesa, luogo, patente)</span>
+          <svg class="w-4 h-4 text-slate-400 group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </summary>
+        <div class="px-3.5 pb-3.5 pt-1 space-y-2.5 border-t border-slate-800/80 text-xs">
+          <div>
+            <label class="block text-slate-400 mb-1">Strumento di pesa / Fonte prova (§ 167.A)</label>
+            <input type="text" id="optStrumento" oninput="recalculate()"
+              placeholder="es. pesa statica pubblica regolarmente verificata..."
+              class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-white focus:outline-none focus:border-blue-500" />
+          </div>
+          <div id="optAlimBox" class="hidden">
+            <label class="block text-emerald-400 mb-1">Tipo alimentazione alternativa (c. 2-bis / c. 3-bis / c. 5-6)</label>
+            <select id="optAlimentazione" onchange="recalculate()"
+              class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-white focus:outline-none focus:border-emerald-500">
+              <option value="esclusiva a metano">esclusiva a metano</option>
+              <option value="doppia a metano">doppia a metano</option>
+              <option value="esclusiva a GPL">esclusiva a GPL</option>
+              <option value="doppia a GPL">doppia a GPL</option>
+              <option value="elettrica">elettrica</option>
+              <option value="ibrida">ibrida</option>
+            </select>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-slate-400 mb-1">Luogo idoneo intimato (&gt; 5%)</label>
+              <input type="text" id="optLuogoSosta" oninput="recalculate()"
+                placeholder="es. area di servizio / piazzola..."
+                class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-white focus:outline-none focus:border-blue-500" />
+            </div>
+            <div>
+              <label class="block text-slate-400 mb-1">Autotrasporto / Estero (&gt; 10% § 167.D)</label>
+              <select id="optPatentePro" onchange="recalculate()"
+                class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-white focus:outline-none focus:border-blue-500">
+                <option value="auto">Includi clausola eventuale § 167.D</option>
+                <option value="C">Conducente prof. patente C</option>
+                <option value="CE">Conducente prof. patente CE</option>
+                <option value="D">Conducente prof. patente D</option>
+                <option value="DE">Conducente prof. patente DE</option>
+                <option value="estero">Veicolo immatricolato all'estero (art. 207)</option>
+                <option value="no">Non applicabile (uso proprio / non prof.)</option>
+              </select>
+            </div>
+          </div>
         </div>
-        <div class="importo-card">
-          <div class="val" id="outMisuraRidotta">—</div>
-          <div class="lbl">Pagamento in misura ridotta</div>
-        </div>
-        <div class="importo-card">
-          <div class="val" id="outOltre60">—</div>
-          <div class="lbl">Pagamento oltre 60 gg</div>
-        </div>
-        <div class="importo-card">
-          <div class="val" id="outEdittali">—</div>
-          <div class="lbl">Limiti edittali</div>
-        </div>
-      </div>
-
-      <label for="outTesto">Testo verbale / contestazione</label>
-      <div class="testo-verbale" id="outTesto"></div>
-      <button type="button" class="btn copy-btn" id="btnCopiaTesto">Copia testo contestazione</button>
-
-      <div id="outNoteContainer"></div>
+      </details>
     </section>
+
+    <!-- SEZIONE 3: ESITO ACCERTAMENTO & SANZIONI -->
+    <section id="resultSection" class="space-y-4">
+
+      <!-- Stato Nessun Dato / Regolare / Violazione -->
+      <div id="statusBanner" class="card-panel rounded-2xl p-4 border-l-4 border-l-slate-600">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <div id="statusTag" class="text-[11px] font-bold uppercase tracking-wider text-slate-400">In attesa di dati</div>
+            <h3 id="statusTitle" class="text-sm sm:text-base font-bold text-white mt-0.5">
+              Inserisci Massa Consentita e Pesata
+            </h3>
+            <p id="statusDesc" class="text-xs text-slate-400 mt-1">
+              Il sistema applicherà automaticamente gli arrotondamenti ai 100 kg superiori su massa consentita e tolleranza, lasciando esatta l'eccedenza (§ 167.A nota 10).
+            </p>
+          </div>
+          <div id="errBadgeBox" class="hidden shrink-0 text-right">
+            <span id="errLevelBadge" class="inline-block text-xs font-extrabold px-2.5 py-1 rounded-lg bg-rose-950 text-rose-300 border border-rose-700">
+              IPG
+            </span>
+            <div id="errCodeText" class="text-[11px] font-mono font-bold text-rose-400 mt-0.5">ER 701</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Griglia Riepilogo Matematico (Stile Sovraccarico+) -->
+      <div id="summaryCard" class="hidden card-panel rounded-2xl p-4 space-y-4">
+        <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-blue-400">3. Riepilogo Calcolo Legale</h2>
+          <span id="codiceProntuario" class="text-xs font-mono font-bold px-2.5 py-0.5 rounded bg-slate-800 text-amber-300 border border-slate-700">
+            167-01
+          </span>
+        </div>
+
+        <!-- Tabella Valori Masse -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+          <div class="bg-slate-950/70 rounded-xl p-2.5 border border-slate-800">
+            <div class="text-[11px] text-slate-400">Massa Consentita (m)</div>
+            <div id="outMassaCons" class="text-sm font-bold text-white mono-num mt-0.5">—</div>
+            <div id="outMassaConsT" class="text-[11px] text-slate-400 mono-num">—</div>
+          </div>
+
+          <div class="bg-slate-950/70 rounded-xl p-2.5 border border-slate-800">
+            <div class="text-[11px] text-slate-400">Massa Riferimento (m₁)</div>
+            <div id="outMassaRif" class="text-sm font-bold text-emerald-300 mono-num mt-0.5">—</div>
+            <div id="outMassaRifT" class="text-[11px] text-slate-400 mono-num">—</div>
+          </div>
+
+          <div class="bg-slate-950/70 rounded-xl p-2.5 border border-slate-800">
+            <div class="text-[11px] text-slate-400">Pesata Accertata</div>
+            <div id="outPesata" class="text-sm font-bold text-white mono-num mt-0.5">—</div>
+            <div id="outPesataT" class="text-[11px] text-slate-400 mono-num">—</div>
+          </div>
+
+          <div class="bg-slate-950/70 rounded-xl p-2.5 border border-slate-800">
+            <div class="text-[11px] text-slate-400">Riduzione / Tolleranza</div>
+            <div id="outRiduzione" class="text-sm font-bold text-amber-300 mono-num mt-0.5">—</div>
+            <div id="outRiduzioneT" class="text-[11px] text-slate-400 mono-num">—</div>
+          </div>
+
+          <div class="bg-slate-950/70 rounded-xl p-2.5 border border-slate-800">
+            <div class="text-[11px] text-slate-400">Massa Corretta (M)</div>
+            <div id="outMassaCorr" class="text-sm font-bold text-blue-300 mono-num mt-0.5">—</div>
+            <div id="outMassaCorrT" class="text-[11px] text-slate-400 mono-num">—</div>
+          </div>
+
+          <div class="bg-rose-950/40 rounded-xl p-2.5 border border-rose-800/70">
+            <div class="text-[11px] text-rose-300 font-semibold">Eccedenza (E)</div>
+            <div id="outEccedenza" class="text-base font-extrabold text-rose-400 mono-num mt-0.5">—</div>
+            <div id="outEccedenzaPerc" class="text-[11px] font-bold text-rose-300 mono-num">—</div>
+          </div>
+        </div>
+
+        <!-- Importi Sanzione & Punti -->
+        <div id="fineAmountsBox" class="rounded-xl bg-slate-950 border border-slate-800 p-3.5 space-y-3">
+          <div class="grid grid-cols-3 gap-2 text-center">
+            <div class="p-2 rounded-lg bg-emerald-950/50 border border-emerald-800/60">
+              <div class="text-[10px] uppercase font-bold text-emerald-400">Entro 5 gg (-30%)</div>
+              <div id="out5gg" class="text-base sm:text-lg font-extrabold text-emerald-300 mono-num mt-0.5">€ 0,00</div>
+            </div>
+            <div class="p-2 rounded-lg bg-blue-950/50 border border-blue-800/60">
+              <div class="text-[10px] uppercase font-bold text-blue-400">PMR (60 gg)</div>
+              <div id="outPMR" class="text-base sm:text-lg font-extrabold text-white mono-num mt-0.5">€ 0,00</div>
+            </div>
+            <div class="p-2 rounded-lg bg-amber-950/40 border border-amber-800/60">
+              <div class="text-[10px] uppercase font-bold text-amber-400">Punti Patente</div>
+              <div id="outPunti" class="text-base sm:text-lg font-extrabold text-amber-300 mono-num mt-0.5">0</div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400 pt-1 border-t border-slate-800/80">
+            <span>Oltre 60 gg: <strong id="outOltre60" class="text-slate-200 mono-num">€ 0,00</strong></span>
+            <span>Limiti edittali: <strong id="outEdittali" class="text-slate-200 mono-num">€ 0,00 – € 0,00</strong></span>
+            <span>Sanz. accessorie: <strong class="text-slate-200">Non previste</strong></span>
+          </div>
+        </div>
+
+        <!-- Alert Operativi (§ 167.D, § 167.F, Note 1, 3 e 31) -->
+        <div id="operationalAlerts" class="space-y-2"></div>
+      </div>
+
+      <!-- SEZIONE 4: TESTO VERBALE PRONTO -->
+      <div id="verbaleCard" class="hidden card-panel rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h2 class="text-xs font-bold uppercase tracking-wider text-blue-400">4. Testo Verbale Pronto (Prontuario)</h2>
+            <p class="text-[11px] text-slate-400">Verificare e completare eventuali campi tra parentesi prima della stampa</p>
+          </div>
+          <button type="button" onclick="copyVerbaleOnly()"
+            class="px-3.5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 active:scale-95 text-white text-xs font-bold shadow-lg shadow-blue-600/30 flex items-center gap-1.5 shrink-0 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+            <span>Copia Verbale</span>
+          </button>
+        </div>
+
+        <textarea id="verbaleTextarea" rows="11"
+          class="w-full rounded-xl bg-slate-950 border border-slate-700 p-3.5 text-xs sm:text-sm leading-relaxed text-slate-100 focus:outline-none focus:border-blue-500"></textarea>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <button type="button" onclick="copyFullSummary()"
+            class="w-full py-3 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-98 text-slate-100 text-xs font-bold border border-slate-700 flex items-center justify-center gap-2 transition">
+            <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+            </svg>
+            <span>Copia Scheda Completa + Verbale</span>
+          </button>
+          <button type="button" onclick="copyVerbaleOnly()"
+            class="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 active:scale-98 text-white text-xs font-bold shadow-lg shadow-emerald-600/25 flex items-center justify-center gap-2 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+            <span>Copia Solo Testo Verbale</span>
+          </button>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Footer Informativo Normativo -->
+    <footer class="text-center text-[11px] text-slate-500 pt-2 pb-6 space-y-1">
+      <p>Conforme ai criteri di calcolo § 167.A – 167.F C.d.S. • Nessun dato viene trasmesso o salvato su server esterni.</p>
+      <p class="font-semibold text-slate-400">M.D. 2026</p>
+    </footer>
   </main>
 
-  <!-- Finestra / Modale 167/9? -->
-  <div class="modal-backdrop" id="modal1679" role="dialog" aria-modal="true" aria-labelledby="modal1679Title">
-    <div class="modal">
-      <div class="modal-header">
-        <h3 id="modal1679Title">Art. 167 comma 9 C.d.S. — Casistiche applicative</h3>
-        <button type="button" class="close-btn" id="close1679" aria-label="Chiudi">Chiudi ✕</button>
+  <!-- Modale Casistiche Art. 167 comma 9 C.d.S. -->
+  <div id="modal1679" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="handleBackdrop1679(event)">
+    <div class="w-full max-w-xl max-h-[85vh] overflow-y-auto card-panel rounded-2xl p-4 sm:p-5 space-y-4 border border-blue-800/70">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-blue-400">Art. 167 comma 9 C.d.S.</span>
+          <h3 class="text-base font-bold text-white mt-0.5">Casistiche di applicazione</h3>
+        </div>
+        <button type="button" onclick="close1679Modal()"
+          class="text-xs font-bold px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700">
+          Chiudi ✕
+        </button>
       </div>
 
-      <div class="casistica">
-        <h4>1. Chi risponde ai sensi dell'art. 167, comma 9 C.d.S.</h4>
-        <ul>
-          <li><strong>Proprietario del veicolo</strong> e <strong>committente di trasporto</strong> (se eseguito per suo conto esclusivo), in aggiunta al conducente.</li>
-          <li>Si applica la <strong>stessa sanzione pecuniaria</strong> prevista per il conducente in relazione al comma violato, con richiamo al verbale contestato al conducente.</li>
+      <div class="rounded-xl bg-slate-950/80 border border-slate-800 p-3.5 space-y-1.5 text-xs text-slate-200">
+        <div class="font-bold text-blue-300">1. Soggetti chiamati a rispondere (art. 167 c. 9)</div>
+        <p class="text-slate-300 leading-relaxed">
+          Si applica al <strong>proprietario del veicolo</strong> e al <strong>committente di trasporto</strong> eseguito per suo conto esclusivo, con la <strong>stessa sanzione pecuniaria</strong> prevista per il conducente in relazione al comma violato, con richiamo al verbale contestato al conducente.
+        </p>
+      </div>
+
+      <div class="rounded-xl bg-slate-950/80 border border-slate-800 p-3.5 space-y-2 text-xs text-slate-200">
+        <div class="font-bold text-emerald-400">2. Veicolo condotto da socio / titolare — Forma giuridica del proprietario</div>
+        <ul class="space-y-1.5 text-slate-300 list-disc pl-4">
+          <li>
+            <strong class="text-rose-300">NON va contestata al proprietario</strong> se il veicolo è condotto da un socio di società di persone:
+            <strong>S.A.S.</strong> (Società in Accomandita Semplice), <strong>S.N.C.</strong> (Società in Nome Collettivo), <strong>S.S.</strong> (Società Semplice) — nonché per <strong>ditta individuale</strong>.
+          </li>
+          <li>
+            <strong class="text-emerald-300">Va SEMPRE contestata al proprietario</strong> per società di capitali e cooperative:
+            <strong>S.A.P.A.</strong> (Società in accomandita per azioni), <strong>S.P.A.</strong> (Società per azioni), <strong>S.R.L.</strong> (inclusa S.R.L. unipersonale e S.R.L. semplificata), <strong>Società cooperative per azioni</strong>.
+          </li>
         </ul>
       </div>
 
-      <div class="casistica">
-        <h4>2. Forma giuridica del proprietario (quando il veicolo è condotto da un socio / titolare)</h4>
-        <ul>
-          <li><span class="tag-no">NON SI CONTESTA</span> al proprietario ai sensi dell'art. 167/9° C.d.S. quando il veicolo è condotto da un socio di società di persone:
-            <strong>S.A.S.</strong> (Società in Accomandita Semplice),
-            <strong>S.N.C.</strong> (Società in Nome Collettivo),
-            <strong>S.S.</strong> (Società Semplice) — nonché per <strong>ditta individuale</strong>.
-          </li>
-          <li><span class="tag-si">SI CONTESTA SEMPRE</span> al proprietario quando il proprietario è una società di capitali o cooperativa:
-            <strong>S.A.P.A.</strong>, <strong>S.P.A.</strong>, <strong>S.R.L.</strong> (inclusa S.R.L. unipersonale e S.R.L. semplificata), <strong>Società cooperative per azioni</strong>.
-          </li>
-        </ul>
-      </div>
-
-      <div class="casistica">
-        <h4>3. Segnalazione alla Regione per tasse automobilistiche</h4>
-        <ul>
-          <li>Se il carico accertato supera la portata per cui è stata corrisposta la tassa di circolazione (ipotesi non ricorrente se la tassa è corrisposta per portata superiore a 11 t), riportare sul verbale la segnalazione alla Regione per le eventuali sanzioni ex punto 6 della tabella annessa alla L. 27/1978:
-            <em>«La seguente violazione comporterà la segnalazione alla Regione per l'applicazione delle eventuali sanzioni previste dal punto 6 della tabella annessa L. 27/1978»</em>.
-          </li>
-        </ul>
+      <div class="rounded-xl bg-slate-950/80 border border-slate-800 p-3.5 space-y-1.5 text-xs text-slate-200">
+        <div class="font-bold text-amber-300">3. Segnalazione alla Regione per tasse automobilistiche</div>
+        <p class="text-slate-300 leading-relaxed">
+          Se il carico accertato supera la portata per cui è stata corrisposta la tassa di circolazione (non ricorre se la tassa è corrisposta per portata superiore a 11 t), riportare sul verbale:
+          <em class="text-amber-200">«La seguente violazione comporterà la segnalazione alla Regione per l'applicazione delle eventuali sanzioni previste dal punto 6 della tabella annessa L. 27/1978»</em>.
+        </p>
       </div>
     </div>
   </div>
 
-  <footer>
-    M.D. 2026 — Sovraccarico+ | Art. 167 C.d.S.
-  </footer>
+  <!-- Toast di Conferma Copia (sostituisce alert()) -->
+  <div id="toastMsg"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-200">
+    <div class="bg-emerald-600 text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-2xl border border-emerald-400 flex items-center gap-2">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+      </svg>
+      <span id="toastText">Testo copiato negli appunti</span>
+    </div>
+  </div>
 
   <script>
-    const VOCI = [
-      {
-        id: "isolato_oltre10_le1",
-        titolo: "Trasporto cose con veicoli isolati di oltre 10 t - eccedenza di massa <= 1 t",
-        norma: "CDS art. 167 c. 2",
-        ridotta30: "29,40",
-        misuraRidotta: "42,00",
-        oltre60: "86,50",
-        edittali: "da 42,00 a 173,00 euro",
-        sanzioniAccessorie: "non previste",
-        punti: "1",
-        tipoCalcolo: "tonnellate_isolato",
-        franchigiaT: 0,
-        testoTemplate: (d) =>
-          `Circolava con il veicolo sopra indicato, avente massa superiore a 10 t, la cui massa complessiva, accertata mediante ${d.strumento}, considerata la tolleranza del ${d.tolPct}% pari a ${d.tolT} t, risultava essere di ${d.massaUtileT} t eccedendo, così, di ${d.eccT} t la massa massima ammissibile indicata nel documento di circolazione pari a ${d.cartaT} t.` +
-          (d.supera5Pct ? `\n\n(Eventuale: v. nota 5) Dato che l'eccedenza supera il 5% della massa indicata nel documento di circolazione al conducente viene intimato di condurre il veicolo presso ... (luogo idoneo alla sosta, es. area di servizio, ecc.) e di non proseguire il viaggio fino alla riduzione del carico entro i limiti consentiti. In caso di inottemperanza si applica l'art. 650 CP.` : ``) +
-          `\n\n+ (eventuale) Ricevuta di pagamento o attuazione del fermo veicolo (v. § 167.D).`,
-        note: [
-          "Nota 1: L'intestatario del documento di circolazione del veicolo è tenuto a corrispondere agli enti proprietari delle strade percorse l'indennizzo di cui all'art. 10, commisurato all'eccedenza rispetto ai limiti di massa di cui all'art. 62.",
-          "Nota 2: La presente violazione ricorre solo per veicoli isolati. Per veicoli complessi (autotreni, autoarticolati o autosnodati), v. 167-25 e 167-29. Per eccedenze rispetto all'autorizzazione riscontrate su veicoli o trasporti eccezionali, v. 167-33.",
-          "Nota 3: Se il carico accertato supera la portata per la quale è stata corrisposta la tassa di circolazione, può ricorrere violazione della voce 6 della tabella delle Tasse automobilistiche (v. § G7). L'ipotesi non ricorre, tuttavia, se la tassa è stata corrisposta per una portata superiore a 11 t."
-        ]
-      },
-      {
-        id: "isolato_oltre10_le2",
-        titolo: "Trasporto cose con veicoli isolati di oltre 10 t - eccedenza di massa <= 2 t",
-        norma: "CDS art. 167 c. 2",
-        ridotta30: "60,90",
-        misuraRidotta: "87,00",
-        oltre60: "172,50",
-        edittali: "da 87,00 a 345,00 euro",
-        sanzioniAccessorie: "non previste",
-        punti: "2",
-        tipoCalcolo: "tonnellate_isolato",
-        franchigiaT: 0,
-        testoTemplate: (d) =>
-          `Circolava con il veicolo sopra indicato, avente massa superiore a 10 t, la cui massa complessiva, accertata mediante ${d.strumento}, considerata la tolleranza del ${d.tolPct}% pari a ${d.tolT} t, risultava essere di ${d.massaUtileT} t eccedendo, così, di ${d.eccT} t la massa massima ammissibile indicata nel documento di circolazione pari a ${d.cartaT} t.` +
-          (d.supera5Pct ? `\n\n(Eventuale: v. nota 5) Dato che l'eccedenza supera il 5% della massa indicata nel documento di circolazione al conducente viene intimato di condurre il veicolo presso ... (luogo idoneo alla sosta, es. area di servizio, ecc.) e di non proseguire il viaggio fino alla riduzione del carico entro i limiti consentiti. In caso di inottemperanza si applica l'art. 650 CP.` : ``) +
-          `\n\n+ (eventuale) Ricevuta di pagamento o attuazione del fermo veicolo (v. § 167.D).`,
-        note: [
-          "Nota 1: L'intestatario del documento di circolazione del veicolo è tenuto a corrispondere agli enti proprietari delle strade percorse l'indennizzo di cui all'art. 10, commisurato all'eccedenza rispetto ai limiti di massa di cui all'art. 62.",
-          "Nota 2: La presente violazione ricorre solo per veicoli isolati. Per veicoli complessi (autotreni, autoarticolati o autosnodati), v. 167-25 e 167-29. Per eccedenze rispetto all'autorizzazione riscontrate su veicoli o trasporti eccezionali, v. 167-33.",
-          "Nota 3: Se il carico accertato supera la portata per la quale è stata corrisposta la tassa di circolazione, può ricorrere violazione della voce 6 della tabella delle Tasse automobilistiche (v. § G7). L'ipotesi non ricorre, tuttavia, se la tassa è stata corrisposta per una portata superiore a 11 t."
-        ]
-      },
-      {
-        id: "isolato_oltre10_le3",
-        titolo: "Trasporto cose con veicoli isolati di oltre 10 t - eccedenza di massa <= 3 t",
-        norma: "CDS art. 167 c. 2",
-        ridotta30: "121,10",
-        misuraRidotta: "173,00",
-        oltre60: "347,50",
-        edittali: "da 173,00 a 695,00 euro",
-        sanzioniAccessorie: "non previste",
-        punti: "3",
-        tipoCalcolo: "tonnellate_isolato",
-        franchigiaT: 0,
-        testoTemplate: (d) =>
-          `Circolava con il veicolo sopra indicato, avente massa superiore a 10 t, la cui massa complessiva, accertata mediante ${d.strumento}, considerata la tolleranza del ${d.tolPct}% pari a ${d.tolT} t, risultava essere di ${d.massaUtileT} t eccedendo, così, di ${d.eccT} t la massa massima ammissibile indicata nel documento di circolazione pari a ${d.cartaT} t.` +
-          (d.supera5Pct ? `\n\n(Eventuale: v. nota 5) Dato che l'eccedenza supera il 5% della massa indicata nel documento di circolazione al conducente viene intimato di condurre il veicolo presso ... (luogo idoneo alla sosta, es. area di servizio, ecc.) e di non proseguire il viaggio fino alla riduzione del carico entro i limiti consentiti. In caso di inottemperanza si applica l'art. 650 CP.` : ``) +
-          `\n\n+ (eventuale) Ricevuta di pagamento o attuazione del fermo veicolo (v. § 167.D).`,
-        note: [
-          "Nota 1: L'intestatario del documento di circolazione del veicolo è tenuto a corrispondere agli enti proprietari delle strade percorse l'indennizzo di cui all'art. 10, commisurato all'eccedenza rispetto ai limiti di massa di cui all'art. 62.",
-          "Nota 2: La presente violazione ricorre solo per veicoli isolati. Per veicoli complessi (autotreni, autoarticolati o autosnodati), v. 167-25 e 167-29. Per eccedenze rispetto all'autorizzazione riscontrate su veicoli o trasporti eccezionali, v. 167-33.",
-          "Nota 3: Se il carico accertato supera la portata per la quale è stata corrisposta la tassa di circolazione, può ricorrere violazione della voce 6 della tabella delle Tasse automobilistiche (v. § G7). L'ipotesi non ricorre, tuttavia, se la tassa è stata corrisposta per una portata superiore a 11 t."
-        ]
-      },
-      {
-        id: "isolato_oltre10_gt3",
-        titolo: "Trasporto cose con veicoli isolati di oltre 10 t - eccedenza di massa > 3 t",
-        norma: "CDS art. 167 c. 2",
-        ridotta30: "301,70",
-        misuraRidotta: "431,00",
-        oltre60: "867,00",
-        edittali: "da 431,00 a 1.734,00 euro",
-        sanzioniAccessorie: "non previste",
-        punti: "4",
-        tipoCalcolo: "tonnellate_isolato",
-        franchigiaT: 0,
-        testoTemplate: (d) =>
-          `Circolava con il veicolo sopra indicato, avente massa superiore a 10 t, la cui massa complessiva, accertata mediante ${d.strumento}, considerata la tolleranza del ${d.tolPct}% pari a ${d.tolT} t, risultava essere di ${d.massaUtileT} t eccedendo, così, di ${d.eccT} t la massa massima ammissibile indicata nel documento di circolazione pari a ${d.cartaT} t.` +
-          (d.supera5Pct ? `\n\n(Eventuale: v. nota 5) Dato che l'eccedenza supera il 5% della massa indicata nel documento di circolazione al conducente viene intimato di condurre il veicolo presso ... (luogo idoneo alla sosta, es. area di servizio, ecc.) e di non proseguire il viaggio fino alla riduzione del carico entro i limiti consentiti. In caso di inottemperanza si applica l'art. 650 CP.` : ``) +
-          `\n\n+ (eventuale) Ricevuta di pagamento o attuazione del fermo veicolo (v. § 167.D).`,
-        note: [
-          "Nota 1: L'intestatario del documento di circolazione del veicolo è tenuto a corrispondere agli enti proprietari delle strade percorse l'indennizzo di cui all'art. 10, commisurato all'eccedenza rispetto ai limiti di massa di cui all'art. 62.",
-          "Nota 2: La presente violazione ricorre solo per veicoli isolati. Per veicoli complessi (autotreni, autoarticolati o autosnodati), v. 167-25 e 167-29. Per eccedenze rispetto all'autorizzazione riscontrate su veicoli o trasporti eccezionali, v. 167-33.",
-          "Nota 3: Se il carico accertato supera la portata per la quale è stata corrisposta la tassa di circolazione, può ricorrere violazione della voce 6 della tabella delle Tasse automobilistiche (v. § G7). L'ipotesi non ricorre, tuttavia, se la tassa è stata corrisposta per una portata superiore a 11 t."
-        ]
-      },
-      {
-        id: "complesso_alt_oltre10_le1",
-        titolo: "Sovraccarico di autotreni e autoarticolati con motrice ad alimentazione diversa di massa oltre 10 t - eccedenza di massa <= 1 t",
-        norma: "CDS art. 167 c. 5 e c. 6 (v. nota 25)",
-        ridotta30: "29,40",
-        misuraRidotta: "42,00",
-        oltre60: "86,50",
-        edittali: "da 42,00 a 173,00 euro",
-        sanzioniAccessorie: "non previste",
-        punti: "1",
-        tipoCalcolo: "complesso_alt",
-        franchigiaT: 1,
-        testoTemplate: (d) =>
-          `Circolava con l'autotreno (o l'autoarticolato) sopra indicato, di massa complessiva oltre 10 t, la cui motrice era ad alimentazione ${d.alim} ed era dotata di controllo elettronico della stabilità superando i limiti di massa indicati dal documento di circolazione. In particolare, veniva accertato che la massa del complesso (o unità), accertata mediante ${d.strumento}, considerata la tolleranza del ${d.tolPct}% pari a ${d.tolT} t, risultava essere pari a ${d.massaUtileT} t eccedendo così di ${d.eccT} t il limite di riferimento pari a ${d.rifT} t (maggiorato di 1 t per motrice ad alimentazione alternativa ove applicabile).` +
-          `\n\n+ (eventuale) Ricevuta di pagamento o attuazione del fermo veicolo (v. § 167.D).`,
-        note: [
-          "Nota 31: Nel caso di motrice ad alimentazione diversa cioè esclusiva (o doppia) a metano, GPL, elettrica e ibrida e dotata di controllo elettronico della stabilità, l'eccedenza deve essere calcolata separatamente tra i veicoli del complesso applicando alla motrice la franchigia di 1 t rispetto al valore della massa massima ammissibile indicato dal documento di circolazione, che deve essere, cioè, maggiorato di 1 t (v. art. 167, c. 2-bis). Se la sua massa non supera 10 t si applica il criterio generale di calcolo di cui a 167-25. Per il rimorchio (o semirimorchio), invece, non si applica la maggiorazione di 1 t. In ogni caso la sanzione è comunque unica anche se l'eccedenza si riscontra anche sulla motrice."
-        ]
-      },
-      {
-        id: "complesso_alt_oltre10_le2",
-        titolo: "Sovraccarico di autotreni e autoarticolati con motrice ad alimentazione diversa di massa oltre 10 t - eccedenza di massa <= 2 t",
-        norma: "CDS art. 167 c. 5 e c. 6 (v. nota 25)",
-        ridotta30: "60,90",
-        misuraRidotta: "87,00",
-        oltre60: "172,50",
-        edittali: "da 87,00 a 345,00 euro",
-        sanzioniAccessorie: "non previste",
-        punti: "2",
-        tipoCalcolo: "complesso_alt",
-        franchigiaT: 1,
-        testoTemplate: (d) =>
-          `Circolava con l'autotreno (o l'autoarticolato) sopra indicato, di massa complessiva oltre 10 t, la cui motrice era ad alimentazione ${d.alim} ed era dotata di controllo elettronico della stabilità superando i limiti di massa indicati dal documento di circolazione. In particolare, veniva accertato che la massa del complesso (o unità), accertata mediante ${d.strumento}, considerata la tolleranza del ${d.tolPct}% pari a ${d.tolT} t, risultava essere pari a ${d.massaUtileT} t eccedendo così di ${d.eccT} t il limite di riferimento pari a ${d.rifT} t (maggiorato di 1 t per motrice ad alimentazione alternativa ove applicabile).` +
-          `\n\n+ (eventuale) Ricevuta di pagamento o attuazione del fermo veicolo (v. § 167.D).`,
-        note: [
-          "Nota 31: Nel caso di motrice ad alimentazione diversa cioè esclusiva (o doppia) a metano, GPL, elettrica e ibrida e dotata di controllo elettronico della stabilità, l'eccedenza deve essere calcolata separatamente tra i veicoli del complesso applicando alla motrice la franchigia di 1 t rispetto al valore della massa massima ammissibile indicato dal documento di circolazione, che deve essere, cioè, maggiorato di 1 t (v. art. 167, c. 2-bis). Se la sua massa non supera 10 t si applica il criterio generale di calcolo di cui a 167-25. Per il rimorchio (o semirimorchio), invece, non si applica la maggiorazione di 1 t. In ogni caso la sanzione è comunque unica anche se l'eccedenza si riscontra anche sulla motrice."
-        ]
-      },
-      {
-        id: "complesso_alt_oltre10_le3",
-        titolo: "Sovraccarico di autotreni e autoarticolati con motrice ad alimentazione diversa di massa oltre 10 t - eccedenza di massa <= 3 t",
-        norma: "CDS art. 167 c. 5 e c. 6 (v. nota 25)",
-        ridotta30: "121,10",
-        misuraRidotta: "173,00",
-        oltre60: "347,50",
-        edittali: "da 173,00 a 695,00 euro",
-        sanzioniAccessorie: "non previste",
-        punti: "3",
-        tipoCalcolo: "complesso_alt",
-        franchigiaT: 1,
-        testoTemplate: (d) =>
-          `Circolava con l'autotreno (o l'autoarticolato) sopra indicato, di massa complessiva oltre 10 t, la cui motrice era ad alimentazione ${d.alim} ed era dotata di controllo elettronico della stabilità superando i limiti di massa indicati dal documento di circolazione. In particolare, veniva accertato che (scegliere ipotesi che ricorre):\n\n• la massa del complesso, accertata mediante ${d.strumento}, considerata la tolleranza del ${d.tolPct}% pari a ${d.tolT} t, risultava essere pari a ${d.massaUtileT} t eccedendo così di ${d.eccT} t la massa massima ammissibile del complesso veicolare indicata nei documenti di circolazione pari a ${d.cartaT} t (v. 167-25, nota 24). Si precisa che la massa della motrice era pari a ... t eccedendo così di ... t il valore indicato sul documento di circolazione maggiorato di 1 t.\n\n• la motrice (o rimorchio o semirimorchio) aveva massa accertata mediante ${d.strumento}, considerata la tolleranza del ${d.tolPct}% pari a ${d.tolT} t di ${d.massaUtileT} t, eccedendo così di ${d.eccT} t la massa massima ammissibile di circolazione pari a ${d.rifT} t, pur senza eccedere la massa massima ammissibile del complesso veicolare (v. 167-25, nota 25). Si precisa che, ai fini del calcolo dell'eccedenza, alla massa della motrice è stata applicata la franchigia di 1 t rispetto al valore indicato sul documento di circolazione (cioè il valore è stato maggiorato di 1 t).\n\n(Eventuale: completare il verbale come in 167-25).`,
-        note: [
-          "Nota 31: Nel caso di motrice ad alimentazione diversa cioè esclusiva (o doppia) a metano, GPL, elettrica e ibrida e dotata di controllo elettronico della stabilità, l'eccedenza deve essere calcolata separatamente tra i veicoli del complesso applicando alla motrice la franchigia di 1 t rispetto al valore della massa massima ammissibile indicato dal documento di circolazione, che deve essere, cioè, maggiorato di 1 t (v. art. 167, c. 2-bis). Se la sua massa non supera 10 t si applica il criterio generale di calcolo di cui a 167-25. Per il rimorchio (o semirimorchio), invece, non si applica la maggiorazione di 1 t. In ogni caso indicato la sanzione è comunque unica anche se l'eccedenza si riscontra anche sulla motrice."
-        ]
-      },
-      {
-        id: "complesso_alt_oltre10_gt3",
-        titolo: "Sovraccarico di autotreni e autoarticolati con motrice ad alimentazione diversa di massa oltre 10 t - eccedenza di massa > 3 t",
-        norma: "CDS art. 167 c. 5 e c. 6 (v. nota 25)",
-        ridotta30: "301,70",
-        misuraRidotta: "431,00",
-        oltre60: "867,00",
-        edittali: "da 431,00 a 1.734,00 euro",
-        sanzioniAccessorie: "non previste",
-        punti: "4",
-        tipoCalcolo: "complesso_alt",
-        franchigiaT: 1,
-        testoTemplate: (d) =>
-          `Circolava con l'autotreno (o l'autoarticolato) sopra indicato, di massa complessiva oltre 10 t, la cui motrice era ad alimentazione ${d.alim} ed era dotata di controllo elettronico della stabilità superando i limiti di massa indicati dal documento di circolazione. In particolare, veniva accertato che la massa del complesso (o unità), accertata mediante ${d.strumento}, considerata la tolleranza del ${d.tolPct}% pari a ${d.tolT} t, risultava essere pari a ${d.massaUtileT} t eccedendo così di ${d.eccT} t il limite di riferimento pari a ${d.rifT} t.` +
-          `\n\n(Eventuale: completare il verbale come in 167-25).`,
-        note: [
-          "Nota 31: Nel caso di motrice ad alimentazione diversa cioè esclusiva (o doppia) a metano, GPL, elettrica e ibrida e dotata di controllo elettronico della stabilità, l'eccedenza deve essere calcolata separatamente tra i veicoli del complesso applicando alla motrice la franchigia di 1 t rispetto al valore della massa massima ammissibile indicato dal documento di circolazione, che deve essere, cioè, maggiorato di 1 t (v. art. 167, c. 2-bis). Se la sua massa non supera 10 t si applica il criterio generale di calcolo di cui a 167-25. Per il rimorchio (o semirimorchio), invece, non si applica la maggiorazione di 1 t. In ogni caso la sanzione è comunque unica anche se l'eccedenza si riscontra anche sulla motrice."
-        ]
+    // Stato globale dell'applicativo
+    const state = {
+      vehicleType: 'gt10',       // 'gt10' | 'le10' | 'complesso'
+      complexSubType: 'autotreno', // 'autotreno' | 'autoarticolato'
+      catIntl: 'N3',             // 'N1' | 'N2' | 'N3'
+      proofSource: 'statica',    // 'statica' (5%) | 'dinamica' (10%) | 'documenti' (5%)
+      ecoBonus: false            // true = c. 2-bis / c. 3-bis / c. 5-6 (motrice >10t alt.)
+    };
+
+    function open1679Modal() {
+      document.getElementById('modal1679').classList.remove('hidden');
+    }
+
+    function close1679Modal() {
+      document.getElementById('modal1679').classList.add('hidden');
+    }
+
+    function handleBackdrop1679(e) {
+      if (e.target && e.target.id === 'modal1679') {
+        close1679Modal();
       }
-    ];
+    }
 
-    const voceSelect = document.getElementById("voceSelect");
-    const massaCartaEl = document.getElementById("massaCarta");
-    const massaRilevataEl = document.getElementById("massaRilevata");
-    const tolleranzaPctEl = document.getElementById("tolleranzaPct");
-    const strumentoEl = document.getElementById("strumentoInput");
-    const alimentazioneEl = document.getElementById("alimentazioneInput");
-    const checkTassaEl = document.getElementById("checkTassaRegione");
+    // Arrotonda sempre ai 100 kg superiori (§ 167.A nota 6 e nota 10)
+    function ceil100(kg) {
+      if (!kg || kg <= 0) return 0;
+      return Math.ceil(kg / 100) * 100;
+    }
 
-    function populateSelect() {
-      VOCI.forEach((v, idx) => {
-        const opt = document.createElement("option");
-        opt.value = String(idx);
-        opt.textContent = v.titolo;
-        if (v.id === "complesso_alt_oltre10_le3") {
-          opt.selected = true;
-        }
-        voceSelect.appendChild(opt);
+    // Formatta numero in kg con separatore migliaia italiano
+    function fmtKg(kg) {
+      return Math.round(kg || 0).toLocaleString('it-IT') + ' kg';
+    }
+
+    // Formatta numero in tonnellate (1 t = 1000 kg) con virgola italiana
+    function fmtTon(kg) {
+      const tons = (kg || 0) / 1000;
+      const formatted = tons.toLocaleString('it-IT', {
+        minimumFractionDigits: 1,
+        maximumFractionDigits: 3
       });
+      return formatted + ' t';
     }
 
-    function fmt(num, dec = 2) {
-      return Number.isFinite(num) ? num.toFixed(dec) : "0.00";
+    // Formatta percentuale a 2 decimali
+    function fmtPerc(val) {
+      return (val || 0).toLocaleString('it-IT', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      }) + '%';
     }
 
-    function aggiorna() {
-      const voce = VOCI[Number(voceSelect.value)] || VOCI[0];
-      const carta = parseFloat(massaCartaEl.value) || 0;
-      const rilevata = parseFloat(massaRilevataEl.value) || 0;
-      const tolPct = parseFloat(tolleranzaPctEl.value) || 0;
-      const strumento = (strumentoEl.value || "...").trim();
-      const alim = (alimentazioneEl.value || "...").trim();
+    // Mostra notifica toast non bloccante
+    function showToast(msg) {
+      const toast = document.getElementById('toastMsg');
+      const toastText = document.getElementById('toastText');
+      if (!toast || !toastText) return;
+      toastText.textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-3');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-3');
+      }, 2200);
+    }
 
-      const tolT = rilevata * (tolPct / 100);
-      const massaUtile = Math.max(0, rilevata - tolT);
-      const rif = voce.tipoCalcolo === "complesso_alt" ? carta + (voce.franchigiaT || 0) : carta;
-      const ecc = Math.max(0, massaUtile - rif);
-      const supera5Pct = carta > 0 ? (ecc / carta) > 0.05 : false;
-
-      const d = {
-        cartaT: fmt(carta, 2),
-        rifT: fmt(rif, 2),
-        tolPct: fmt(tolPct, 1).replace(/\.0$/, ""),
-        tolT: fmt(tolT, 2),
-        massaUtileT: fmt(massaUtile, 2),
-        eccT: fmt(ecc, 2),
-        supera5Pct,
-        strumento,
-        alim
-      };
-
-      document.getElementById("outNorma").textContent = voce.norma;
-      document.getElementById("outTitolo").textContent = voce.titolo;
-      document.getElementById("outFasciaCalcolata").textContent = `Eccedenza stimata: ${d.eccT} t`;
-      document.getElementById("outTolleranzaT").textContent = `Tolleranza (${d.tolPct}%): ${d.tolT} t`;
-      document.getElementById("outMassaUtile").textContent = `Massa utile: ${d.massaUtileT} t`;
-      document.getElementById("outEccedenza").textContent = `Eccedenza: ${d.eccT} t`;
-      document.getElementById("outSanzioniAcc").textContent = `Sanzioni accessorie: ${voce.sanzioniAccessorie}`;
-      document.getElementById("outPunti").textContent = `Punti: ${voce.punti}`;
-
-      document.getElementById("outRidotta30").textContent = `€ ${voce.ridotta30}`;
-      document.getElementById("outMisuraRidotta").textContent = `€ ${voce.misuraRidotta}`;
-      document.getElementById("outOltre60").textContent = `€ ${voce.oltre60}`;
-      document.getElementById("outEdittali").textContent = voce.edittali;
-
-      let testoFinale = voce.testoTemplate(d);
-      if (checkTassaEl.checked) {
-        testoFinale += `\n\nLA SEGUENTE VIOLAZIONE COMPORTERA' LA SEGNALAZIONE ALLA REGIONE PER L'APPLICAZIONE DELLE EVENTUALI SANZIONI PREVISTE DAL PUNTO 6 DELLA TABELLA ANNESSA L. 27/1978.`;
+    // Copia testo con fallback compatibile con iFrame e mobile
+    function copyToClipboard(text, label) {
+      if (!text) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast(label || 'Copiato negli appunti');
+        }).catch(() => fallbackCopy(text, label));
+      } else {
+        fallbackCopy(text, label);
       }
-      document.getElementById("outTesto").textContent = testoFinale;
-
-      const noteContainer = document.getElementById("outNoteContainer");
-      noteContainer.innerHTML = "";
-      voce.note.forEach((nota) => {
-        const div = document.createElement("div");
-        div.className = "note-box";
-        div.textContent = nota;
-        noteContainer.appendChild(div);
-      });
     }
 
-    // Gestione pulsante e modale 167/9?
-    const modal1679 = document.getElementById("modal1679");
-    document.getElementById("btn1679").addEventListener("click", () => {
-      modal1679.classList.add("open");
-    });
-    document.getElementById("close1679").addEventListener("click", () => {
-      modal1679.classList.remove("open");
-    });
-    modal1679.addEventListener("click", (e) => {
-      if (e.target === modal1679) modal1679.classList.remove("open");
-    });
-
-    document.getElementById("btnCopiaTesto").addEventListener("click", async () => {
-      const testo = document.getElementById("outTesto").textContent;
+    function fallbackCopy(text, label) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
       try {
-        await navigator.clipboard.writeText(testo);
-        const btn = document.getElementById("btnCopiaTesto");
-        const orig = btn.textContent;
-        btn.textContent = "Copiato ✓";
-        setTimeout(() => (btn.textContent = orig), 1500);
-      } catch (_) {
-        // Fallback silenzioso su browser restrittivi
+        document.execCommand('copy');
+        showToast(label || 'Copiato negli appunti');
+      } catch (e) {
+        showToast('Impossibile copiare automaticamente');
       }
-    });
-
-    [voceSelect, massaCartaEl, massaRilevataEl, tolleranzaPctEl, strumentoEl, alimentazioneEl, checkTassaEl]
-      .forEach((el) => el.addEventListener("input", aggiorna));
-
-    populateSelect();
-    aggiorna();
-
-    // Service Worker inline per supporto offline anche su GitHub Pages
-    if ("serviceWorker" in navigator) {
-      const swCode = `
-        const CACHE_NAME = 'art167-cds-v2026-11-30';
-        self.addEventListener('install', (event) => {
-          event.waitUntil(
-            caches.open(CACHE_NAME).then((cache) => cache.addAll(['./', './index.html']))
-          );
-          self.skipWaiting();
-        });
-        self.addEventListener('activate', (event) => {
-          event.waitUntil(
-            caches.keys().then((keys) =>
-              Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
-            )
-          );
-          self.clients.claim();
-        });
-        self.addEventListener('fetch', (event) => {
-          if (event.request.method !== 'GET') return;
-          event.respondWith(
-            caches.match(event.request).then((cached) =>
-              cached || fetch(event.request).then((resp) => {
-                const copy = resp.clone();
-                caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
-                return resp;
-              }).catch(() => cached || caches.match('./index.html'))
-            )
-          );
-        });
-      `;
-      const blob = new Blob([swCode], { type: "application/javascript" });
-      const swUrl = URL.createObjectURL(blob);
-      navigator.serviceWorker.register(swUrl).catch(() => {});
+      document.body.removeChild(ta);
     }
+
+    function copyVerbaleOnly() {
+      const txt = document.getElementById('verbaleTextarea').value;
+      copyToClipboard(txt, 'Testo verbale copiato');
+    }
+
+    function copyFullSummary() {
+      const codice = document.getElementById('codiceProntuario').textContent.trim();
+      const massa = document.getElementById('outMassaCons').textContent.trim();
+      const pesata = document.getElementById('outPesata').textContent.trim();
+      const rid = document.getElementById('outRiduzione').textContent.trim();
+      const corr = document.getElementById('outMassaCorr').textContent.trim();
+      const ecc = document.getElementById('outEccedenza').textContent.trim();
+      const pmr = document.getElementById('outPMR').textContent.trim();
+      const d5 = document.getElementById('out5gg').textContent.trim();
+      const pts = document.getElementById('outPunti').textContent.trim();
+      const verb = document.getElementById('verbaleTextarea').value.trim();
+
+      const full = [
+        `[${codice}]`,
+        `Massa Consentita: ${massa}`,
+        `Pesata: ${pesata}`,
+        `Riduzione: ${rid}`,
+        `Massa corretta: ${corr}`,
+        `Eccedenza: ${ecc}`,
+        `PMR: ${pmr}`,
+        `5 giorni: ${d5}`,
+        `Punti: ${pts}`,
+        '',
+        verb
+      ].join('\n');
+
+      copyToClipboard(full, 'Scheda completa + verbale copiati');
+    }
+
+    // Gestione selezione Tipologia Veicolo
+    function setVehicleType(type) {
+      state.vehicleType = type;
+      document.querySelectorAll('#vehicleTypeGroup button').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.val === type);
+      });
+
+      const complexBox = document.getElementById('complexHelperBox');
+      if (complexBox) {
+        complexBox.classList.toggle('hidden', type !== 'complesso');
+      }
+
+      if (type === 'le10' && state.catIntl === 'N3') {
+        state.catIntl = 'N2';
+        document.querySelectorAll('#catIntlGroup button').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.val === 'N2');
+        });
+      } else if ((type === 'gt10' || type === 'complesso') && state.catIntl !== 'N3') {
+        state.catIntl = 'N3';
+        document.querySelectorAll('#catIntlGroup button').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.val === 'N3');
+        });
+      }
+
+      updateNormaLabels();
+      recalculate();
+    }
+
+    // Sottotipo complesso veicolare
+    function setComplexSubType(sub) {
+      state.complexSubType = sub;
+      document.getElementById('btnSubAutotreno').classList.toggle('active', sub === 'autotreno');
+      document.getElementById('btnSubAutoarticolato').classList.toggle('active', sub === 'autoarticolato');
+
+      const lblMotrice = document.getElementById('lblMotrice');
+      const lblTrainato = document.getElementById('lblTrainato');
+      if (sub === 'autotreno') {
+        lblMotrice.textContent = 'F.2 Motrice (kg)';
+        lblTrainato.textContent = 'F.2 Rimorchio (kg)';
+      } else {
+        lblMotrice.textContent = 'Tara G Trattore (kg)';
+        lblTrainato.textContent = 'F.2 Semirimorchio (kg)';
+      }
+      calcComplexMass();
+    }
+
+    // Calcolo automatico massa complesso veicolare secondo § 167.A
+    function calcComplexMass() {
+      const m1 = parseFloat(document.getElementById('cMotrice').value) || 0;
+      const m2 = parseFloat(document.getElementById('cTrainato').value) || 0;
+      const rim = parseFloat(document.getElementById('cRimorchiabile').value) || 0;
+      const f3 = parseFloat(document.getElementById('cF3').value) || 0;
+      const noteEl = document.getElementById('complexCalcNote');
+
+      if (m2 <= 0 && f3 <= 0) {
+        noteEl.textContent = 'Inserisci i valori del documento di circolazione per determinare automaticamente la massa ammissibile del complesso.';
+        return;
+      }
+
+      let massaComplesso = 0;
+      if (rim > 0 && m2 > rim) {
+        if (f3 > 0) {
+          massaComplesso = ceil100(f3);
+          noteEl.innerHTML = `Poiché F.2 trainato (${fmtKg(m2)}) &gt; O rimorchiabile (${fmtKg(rim)}), si applica <strong>F.3 arrotondato ai 100 kg sup. = ${fmtKg(massaComplesso)}</strong> (§ 167.A).`;
+        } else {
+          noteEl.innerHTML = `F.2 trainato &gt; O rimorchiabile: inserisci il campo <strong>F.3 della motrice</strong>.`;
+          return;
+        }
+      } else {
+        const m1Round = ceil100(m1);
+        const m2Round = ceil100(m2);
+        massaComplesso = m1Round + m2Round;
+        const label1 = state.complexSubType === 'autotreno' ? 'F.2 motrice' : 'Tara G trattore';
+        const label2 = state.complexSubType === 'autotreno' ? 'F.2 rimorchio' : 'F.2 semirimorchio';
+        noteEl.innerHTML = `Somma singole masse arrotondate ai 100 kg sup.: ${label1} (${fmtKg(m1Round)}) + ${label2} (${fmtKg(m2Round)}) = <strong>${fmtKg(massaComplesso)}</strong>.`;
+      }
+
+      if (massaComplesso > 0) {
+        document.getElementById('inputMassa').value = massaComplesso;
+        recalculate();
+      }
+    }
+
+    // Categoria internazionale N1 / N2 / N3
+    function setCatIntl(cat) {
+      state.catIntl = cat;
+      document.querySelectorAll('#catIntlGroup button').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.val === cat);
+      });
+      recalculate();
+    }
+
+    // Fonte di prova
+    function setProofSource(src) {
+      state.proofSource = src;
+      document.querySelectorAll('#proofSourceGroup button').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.val === src);
+      });
+      recalculate();
+    }
+
+    // Franchigia ecologica (c. 2-bis / c. 3-bis / c. 5-6 motrice >10t alt.)
+    function setEcoBonus(val) {
+      state.ecoBonus = val;
+      document.getElementById('btnEcoNo').classList.toggle('active', !val);
+      document.getElementById('btnEcoSi').classList.toggle('active', val);
+      document.getElementById('btnEcoSi').classList.toggle('text-slate-400', !val);
+
+      const optAlimBox = document.getElementById('optAlimBox');
+      if (optAlimBox) {
+        optAlimBox.classList.toggle('hidden', !val);
+      }
+
+      updateNormaLabels();
+      recalculate();
+    }
+
+    // Aggiorna badge norma e descrizione franchigia ecologica
+    function updateNormaLabels() {
+      const badge = document.getElementById('badgeNorma');
+      const ecoSub = document.getElementById('ecoSubtext');
+
+      if (state.vehicleType === 'le10') {
+        badge.textContent = state.ecoBonus ? 'Art. 167 c. 3-bis' : 'Art. 167 c. 3';
+        ecoSub.innerHTML = 'Metano, GPL, elettrica o ibrida + controllo stabilità: <strong class="text-slate-200">+10% massa doc. (c. 3-bis)</strong>';
+      } else if (state.vehicleType === 'complesso') {
+        badge.textContent = state.ecoBonus ? 'Art. 167 c. 5-6 (motrice >10t alt.)' : 'Art. 167 c. 5 e c. 6';
+        ecoSub.innerHTML = 'Motrice &gt; 10 t metano, GPL, elettrica o ibrida + ESC: <strong class="text-slate-200">+1.000 kg motrice (nota 31)</strong>';
+      } else {
+        badge.textContent = state.ecoBonus ? 'Art. 167 c. 2-bis' : 'Art. 167 c. 2';
+        ecoSub.innerHTML = 'Metano, GPL, elettrica o ibrida + controllo stabilità: <strong class="text-slate-200">+1.000 kg (c. 2-bis)</strong>';
+      }
+    }
+
+    // Carica esempio ufficiale del prontuario (§ 167.B5)
+    function loadPresetExample() {
+      setVehicleType('gt10');
+      setProofSource('statica');
+      setEcoBonus(false);
+      setCatIntl('N3');
+      document.getElementById('inputMassa').value = '27000';
+      document.getElementById('inputPesata').value = '31000';
+      recalculate();
+      showToast('Caricato esempio § 167.B5 (27 t / 31 t)');
+    }
+
+    // Azzera form
+    function resetForm() {
+      document.getElementById('inputMassa').value = '';
+      document.getElementById('inputPesata').value = '';
+      document.getElementById('cMotrice').value = '';
+      document.getElementById('cTrainato').value = '';
+      document.getElementById('cRimorchiabile').value = '';
+      document.getElementById('cF3').value = '';
+      document.getElementById('optStrumento').value = '';
+      document.getElementById('optLuogoSosta').value = '';
+      setVehicleType('gt10');
+      setProofSource('statica');
+      setEcoBonus(false);
+      recalculate();
+      showToast('Campi azzerati');
+    }
+
+    // Calcola livello di gravità § 167.F
+    function getGravityInfo(cat, ePerc) {
+      if (cat === 'N2') {
+        if (ePerc >= 25) return { level: 'IPG', code: 'ER 702', label: 'Infrazione Molto Grave / Grave soglia ≥ 25% (N2)' };
+        if (ePerc >= 15) return { level: 'IMG', code: 'ER 844', label: 'Infrazione Media/Grave 15%–25% (N2)' };
+        if (ePerc >= 5)  return { level: 'IG',  code: 'ER 923', label: 'Infrazione Grave 5%–15% (N2)' };
+        return null;
+      }
+      if (cat === 'N3') {
+        if (ePerc >= 20) return { level: 'IPG', code: 'ER 701', label: 'Superamento m.m.a. ≥ 20% (N3)' };
+        if (ePerc >= 10) return { level: 'IMG', code: 'ER 843', label: 'Superamento m.m.a. 10%–20% (N3)' };
+        if (ePerc >= 5)  return { level: 'IG',  code: 'ER 922', label: 'Superamento m.m.a. 5%–10% (N3)' };
+        return null;
+      }
+      return null;
+    }
+
+    // Motore di calcolo principale
+    function recalculate() {
+      const rawMassa = parseFloat(document.getElementById('inputMassa').value) || 0;
+      const rawPesata = parseFloat(document.getElementById('inputPesata').value) || 0;
+
+      document.getElementById('massaTonPreview').textContent = fmtTon(rawMassa);
+      document.getElementById('pesataTonPreview').textContent = fmtTon(rawPesata);
+
+      const mRounded = ceil100(rawMassa);
+      document.getElementById('massaRoundInfo').textContent = rawMassa > 0
+        ? `Valore legale (100 kg sup.): ${fmtKg(mRounded)} (${fmtTon(mRounded)})`
+        : 'Arrotondamento 100 kg sup.: —';
+
+      const tolPerc = state.proofSource === 'dinamica' ? 0.10 : 0.05;
+      const tolPercLabel = state.proofSource === 'dinamica' ? '10%' : '5%';
+      const tolKg = ceil100(rawPesata * tolPerc);
+      document.getElementById('tolleranzaInfo').textContent = rawPesata > 0
+        ? `Tolleranza (${tolPercLabel}, 100 kg sup.): -${fmtKg(tolKg)} (-${fmtTon(tolKg)})`
+        : `Tolleranza legale (${tolPercLabel}): —`;
+
+      const statusBanner = document.getElementById('statusBanner');
+      const statusTag = document.getElementById('statusTag');
+      const statusTitle = document.getElementById('statusTitle');
+      const statusDesc = document.getElementById('statusDesc');
+      const errBadgeBox = document.getElementById('errBadgeBox');
+      const summaryCard = document.getElementById('summaryCard');
+      const verbaleCard = document.getElementById('verbaleCard');
+
+      if (rawMassa <= 0 || rawPesata <= 0) {
+        statusBanner.className = 'card-panel rounded-2xl p-4 border-l-4 border-l-slate-600';
+        statusTag.className = 'text-[11px] font-bold uppercase tracking-wider text-slate-400';
+        statusTag.textContent = 'In attesa di dati';
+        statusTitle.textContent = 'Inserisci Massa Consentita e Pesata';
+        statusDesc.textContent = 'Il sistema applicherà automaticamente gli arrotondamenti ai 100 kg superiori su massa consentita e tolleranza, lasciando esatta l\'eccedenza (§ 167.A nota 10).';
+        errBadgeBox.classList.add('hidden');
+        summaryCard.classList.add('hidden');
+        verbaleCard.classList.add('hidden');
+        return;
+      }
+
+      let m1 = mRounded;
+      if (state.ecoBonus) {
+        if (state.vehicleType === 'le10') {
+          m1 = mRounded + ceil100(mRounded * 0.10);
+        } else {
+          m1 = mRounded + 1000;
+        }
+      }
+
+      const M = Math.max(0, rawPesata - tolKg);
+      const E = M - m1;
+      const ePercOnM = mRounded > 0 ? (E / mRounded) * 100 : 0;
+      const ePercOnM1 = m1 > 0 ? (E / m1) * 100 : 0;
+
+      summaryCard.classList.remove('hidden');
+      document.getElementById('outMassaCons').textContent = fmtKg(mRounded);
+      document.getElementById('outMassaConsT').textContent = fmtTon(mRounded);
+      document.getElementById('outMassaRif').textContent = fmtKg(m1);
+      document.getElementById('outMassaRifT').textContent = state.ecoBonus
+        ? `${fmtTon(m1)} (incl. franchigia)`
+        : `${fmtTon(m1)} (ordinaria)`;
+      document.getElementById('outPesata').textContent = fmtKg(rawPesata);
+      document.getElementById('outPesataT').textContent = fmtTon(rawPesata);
+      document.getElementById('outRiduzione').textContent = `-${fmtKg(tolKg)} (${tolPercLabel})`;
+      document.getElementById('outRiduzioneT').textContent = `-${fmtTon(tolKg)}`;
+      document.getElementById('outMassaCorr').textContent = fmtKg(M);
+      document.getElementById('outMassaCorrT').textContent = fmtTon(M);
+
+      if (E <= 0) {
+        statusBanner.className = 'card-panel rounded-2xl p-4 border-l-4 border-l-emerald-500';
+        statusTag.className = 'text-[11px] font-bold uppercase tracking-wider text-emerald-400';
+        statusTag.textContent = 'Esito Regolare — Nessun Sovraccarico';
+        statusTitle.textContent = 'Massa utile entro i limiti consentiti (M ≤ m₁)';
+        statusDesc.textContent = `La massa utile accertata (${fmtTon(M)}) non supera la massa di riferimento (${fmtTon(m1)}). Nessuna violazione dell'art. 167 C.d.S.`;
+        errBadgeBox.classList.add('hidden');
+        document.getElementById('outEccedenza').textContent = '0 kg (Regolare)';
+        document.getElementById('outEccedenzaPerc').textContent = '0,00%';
+        document.getElementById('codiceProntuario').textContent = 'REGOLARE';
+        document.getElementById('fineAmountsBox').classList.add('hidden');
+        document.getElementById('operationalAlerts').innerHTML = '';
+        verbaleCard.classList.add('hidden');
+        return;
+      }
+
+      document.getElementById('fineAmountsBox').classList.remove('hidden');
+      verbaleCard.classList.remove('hidden');
+      document.getElementById('outEccedenza').textContent = `${fmtKg(E)} (${fmtTon(E)})`;
+      document.getElementById('outEccedenzaPerc').textContent = `${fmtPerc(ePercOnM)} su m`;
+
+      let fasciaIndex = 1;
+      let codicePront = '';
+      let puntiVal = '1';
+
+      if (state.vehicleType === 'le10') {
+        if (ePercOnM <= 5) {
+          fasciaIndex = 1;
+          codicePront = state.ecoBonus ? 'c. 3-bis (≤ 5%)' : '167-10 (≤ 5%)';
+        } else if (ePercOnM <= 10) {
+          fasciaIndex = 2;
+          codicePront = state.ecoBonus ? 'c. 3-bis (>5% ≤10%)' : '167-11 (>5% ≤10%)';
+        } else if (ePercOnM <= 15) {
+          fasciaIndex = 2;
+          codicePront = state.ecoBonus ? 'c. 3-bis (>10% ≤15%)' : '167-12 (>10% ≤15%)';
+        } else if (ePercOnM <= 20) {
+          fasciaIndex = 3;
+          codicePront = state.ecoBonus ? 'c. 3-bis (>15% ≤20%)' : '167-13 (>15% ≤20%)';
+        } else if (ePercOnM <= 25) {
+          fasciaIndex = 3;
+          codicePront = state.ecoBonus ? 'c. 3-bis (>20% ≤25%)' : '167-14 (>20% ≤25%)';
+        } else if (ePercOnM <= 30) {
+          fasciaIndex = 4;
+          codicePront = state.ecoBonus ? 'c. 3-bis (>25% ≤30%)' : '167-15 (>25% ≤30%)';
+        } else {
+          fasciaIndex = 4;
+          codicePront = state.ecoBonus ? 'c. 3-bis (> 30%)' : '167-16 (> 30%)';
+        }
+
+        if (ePercOnM <= 10) puntiVal = '1';
+        else if (ePercOnM <= 20) puntiVal = '2';
+        else if (ePercOnM <= 30) puntiVal = '3';
+        else puntiVal = '4';
+      } else {
+        if (E <= 1000) {
+          fasciaIndex = 1;
+          codicePront = state.vehicleType === 'complesso'
+            ? (state.ecoBonus ? 'c. 5-6 alt. >10t (≤ 1 t)' : 'c. 5-6 (≤ 1 t)')
+            : (state.ecoBonus ? 'c. 2-bis (≤ 1 t)' : '167-01 (≤ 1 t)');
+        } else if (E <= 2000) {
+          fasciaIndex = 2;
+          codicePront = state.vehicleType === 'complesso'
+            ? (state.ecoBonus ? 'c. 5-6 alt. >10t (≤ 2 t)' : 'c. 5-6 (≤ 2 t)')
+            : (state.ecoBonus ? 'c. 2-bis (≤ 2 t)' : '167-02 (≤ 2 t)');
+        } else if (E <= 3000) {
+          fasciaIndex = 3;
+          codicePront = state.vehicleType === 'complesso'
+            ? (state.ecoBonus ? 'c. 5-6 alt. >10t (≤ 3 t)' : 'c. 5-6 (≤ 3 t)')
+            : (state.ecoBonus ? 'c. 2-bis (≤ 3 t)' : '167-03 (≤ 3 t)');
+        } else {
+          fasciaIndex = 4;
+          codicePront = state.vehicleType === 'complesso'
+            ? (state.ecoBonus ? 'c. 5-6 alt. >10t (> 3 t)' : 'c. 5-6 (> 3 t)')
+            : (state.ecoBonus ? 'c. 2-bis (> 3 t)' : '167-04 (> 3 t)');
+        }
+        puntiVal = String(fasciaIndex);
+      }
+
+      const finesTable = {
+        1: { pmr: '€ 42,00',  d5: '€ 29,40',  o60: '€ 86,50',  ed: '€ 42,00 – € 173,00' },
+        2: { pmr: '€ 87,00',  d5: '€ 60,90',  o60: '€ 172,50', ed: '€ 87,00 – € 345,00' },
+        3: { pmr: '€ 173,00', d5: '€ 121,10', o60: '€ 347,50', ed: '€ 173,00 – € 695,00' },
+        4: { pmr: '€ 431,00', d5: '€ 301,70', o60: '€ 867,00', ed: '€ 431,00 – € 1.734,00' }
+      };
+      const fine = finesTable[fasciaIndex];
+
+      document.getElementById('codiceProntuario').textContent = codicePront;
+      document.getElementById('out5gg').textContent = fine.d5;
+      document.getElementById('outPMR').textContent = fine.pmr;
+      document.getElementById('outOltre60').textContent = fine.o60;
+      document.getElementById('outEdittali').textContent = fine.ed;
+      document.getElementById('outPunti').textContent = puntiVal;
+
+      statusBanner.className = 'card-panel rounded-2xl p-4 border-l-4 border-l-rose-500';
+      statusTag.className = 'text-[11px] font-bold uppercase tracking-wider text-rose-400';
+      statusTag.textContent = `Violazione Accertata • ${codicePront}`;
+      statusTitle.textContent = `Eccedenza di ${fmtKg(E)} (${fmtTon(E)}) • PMR ${fine.pmr}`;
+      statusDesc.textContent = `5 gg: ${fine.d5} • Oltre 60 gg: ${fine.o60} • Punti: ${puntiVal}`;
+
+      const grav = getGravityInfo(state.catIntl, ePercOnM);
+      if (grav) {
+        errBadgeBox.classList.remove('hidden');
+        document.getElementById('errLevelBadge').textContent = grav.level;
+        document.getElementById('errCodeText').textContent = grav.code;
+      } else {
+        errBadgeBox.classList.add('hidden');
+      }
+
+      // Alert operativi
+      const alerts = [];
+      if (state.vehicleType === 'complesso' && state.ecoBonus) {
+        alerts.push(`<div class="rounded-xl bg-emerald-950/50 border border-emerald-700/70 p-3 text-xs text-emerald-200"><strong>Motrice > 10 t alimentazione alternativa (Nota 31):</strong> calcolo separato con franchigia di 1 t applicata alla motrice (non al rimorchio/semirimorchio). Sanzione unica sul complesso.</div>`);
+      }
+      if (grav) {
+        alerts.push(`<div class="rounded-xl bg-amber-950/50 border border-amber-700/70 p-3 text-xs text-amber-200"><strong>Gravità (§ 167.F):</strong> ${grav.level} (${grav.code}) — ${grav.label}.</div>`);
+      }
+      if (ePercOnM1 > 5) {
+        alerts.push(`<div class="rounded-xl bg-rose-950/50 border border-rose-700/70 p-3 text-xs text-rose-200"><strong>Intimazione riduzione carico (&gt; 5%):</strong> intimare la conduzione in luogo idoneo e il divieto di proseguire fino alla riduzione del carico (art. 650 CP in caso di inottemperanza).</div>`);
+      }
+      if (ePercOnM > 10) {
+        alerts.push(`<div class="rounded-xl bg-blue-950/50 border border-blue-700/70 p-3 text-xs text-blue-200"><strong>Pagamento diretto / Fermo (§ 167.D):</strong> eccedenza &gt; 10% — verificare pagamento diretto o fermo ex art. 202 c. 2-quater / art. 207 C.d.S.</div>`);
+      }
+      document.getElementById('operationalAlerts').innerHTML = alerts.join('');
+
+      // Composizione testo verbale
+      const fonteTesto = (document.getElementById('optStrumento').value || '').trim() ||
+        (state.proofSource === 'dinamica'
+          ? 'pesa dinamica omologata/approvata MIT'
+          : state.proofSource === 'documenti'
+            ? 'risultanze dei documenti di accompagnamento'
+            : 'pesa statica regolarmente verificata');
+
+      const optAlim = document.getElementById('optAlimentazione') ? document.getElementById('optAlimentazione').value : 'esclusiva a metano';
+      const luogoSosta = (document.getElementById('optLuogoSosta').value || '').trim() || '... (luogo idoneo alla sosta, es. area di servizio, ecc.)';
+
+      let testoVerbale = '';
+      if (state.vehicleType === 'le10') {
+        if (state.ecoBonus) {
+          testoVerbale = `Circolava con il veicolo sopra indicato di massa inferiore a (o uguale a) 10 t, ad alimentazione ${optAlim} dotato di controllo elettronico della stabilità, la cui massa complessiva, accertata mediante ${fonteTesto}, considerata la tolleranza del ${tolPercLabel} pari a ${fmtTon(tolKg)}, risultava essere di ${fmtTon(M)} (${fmtKg(M)}), eccedendo così di ${fmtTon(E)} il valore indicato sul documento di circolazione maggiorato del 10%, pari a ${fmtTon(m1)} e dando così luogo a un'eccedenza corrispondente al ${fmtPerc(ePercOnM)} della massa massima ammissibile indicata nel documento di circolazione maggiorato del 10%.`;
+        } else {
+          testoVerbale = `Circolava con il veicolo sopra indicato di massa complessiva inferiore a (o uguale a) 10 t, la cui massa complessiva, accertata mediante ${fonteTesto} considerata la tolleranza del ${tolPercLabel}, pari a ${fmtTon(tolKg)}, risultava essere di ${fmtTon(M)} (${fmtKg(M)}) dando così luogo a un'eccedenza corrispondente al ${fmtPerc(ePercOnM)} della massa massima ammissibile indicata nel documento di circolazione (${fmtTon(mRounded)}).`;
+        }
+      } else if (state.vehicleType === 'complesso') {
+        if (state.ecoBonus) {
+          testoVerbale = `Circolava con l'autotreno (o l'autoarticolato) sopra indicato, di massa complessiva oltre 10 t, la cui motrice era ad alimentazione ${optAlim} ed era dotata di controllo elettronico della stabilità superando i limiti di massa indicati dal documento di circolazione. In particolare, la massa del complesso (o unità), accertata mediante ${fonteTesto}, considerata la tolleranza del ${tolPercLabel} pari a ${fmtTon(tolKg)}, risultava essere pari a ${fmtTon(M)} (${fmtKg(M)}) eccedendo così di ${fmtTon(E)} il valore di riferimento pari a ${fmtTon(m1)} (applicata la franchigia di 1 t alla motrice ex art. 167 c. 2-bis / nota 31).`;
+        } else {
+          testoVerbale = `Circolava con l'autotreno (o l'autoarticolato) sopra indicato, la cui massa complessiva, accertata mediante ${fonteTesto}, considerata la tolleranza del ${tolPercLabel} pari a ${fmtTon(tolKg)}, risultava essere pari a ${fmtTon(M)} (${fmtKg(M)}) eccedendo così di ${fmtTon(E)} la massa massima ammissibile del complesso veicolare indicata nei documenti di circolazione pari a ${fmtTon(m1)}.`;
+        }
+      } else {
+        if (state.ecoBonus) {
+          testoVerbale = `Circolava con il veicolo sopra indicato, avente massa complessiva superiore a 10 t, ad alimentazione ${optAlim} dotato di controllo elettronico della stabilità, la cui massa complessiva, accertata mediante ${fonteTesto}, considerata la tolleranza del ${tolPercLabel} pari a ${fmtTon(tolKg)}, risultava essere di ${fmtTon(M)} (${fmtKg(M)}) eccedendo, così, di ${fmtTon(E)} la massa massima ammissibile indicata su documento di circolazione maggiorata di 1 t, pari a ${fmtTon(m1)}.`;
+        } else {
+          testoVerbale = `Circolava con il veicolo sopra indicato, avente massa superiore a 10 t, la cui massa complessiva, accertata mediante ${fonteTesto}, considerata la tolleranza del ${tolPercLabel} pari a ${fmtTon(tolKg)}, risultava essere di ${fmtTon(M)} (${fmtKg(M)}) eccedendo, così, di ${fmtTon(E)} la massa massima ammissibile indicata nel documento di circolazione pari a ${fmtTon(mRounded)}.`;
+        }
+      }
+
+      if (ePercOnM1 > 5) {
+        testoVerbale += `\n\nDato che l'eccedenza supera il 5%, al conducente viene intimato di condurre il veicolo presso ${luogoSosta} e di non proseguire il viaggio fino alla riduzione del carico entro i limiti consentiti. In caso di inottemperanza si applica l'art. 650 CP.`;
+      }
+
+      if (ePercOnM > 10) {
+        const patPro = document.getElementById('optPatentePro').value;
+        if (patPro === 'estero') {
+          testoVerbale += `\n\nVeicolo immatricolato all'estero (art. 207 C.d.S.): indicare versamento immediato p.m.r./cauzione (${fine.pmr}) oppure fermo del veicolo presso depositeria ai sensi dell'art. 202, c. 2-quater / art. 207.`;
+        } else if (patPro === 'no') {
+          // Non aggiunge clausola § 167.D
+        } else {
+          const patLabel = patPro === 'auto' ? '... (C, CE, D, DE)' : patPro;
+          testoVerbale += `\n\nConducente nell'esercizio di attività di autotrasporto titolare di patente ${patLabel}: indicare versamento diretto (${fine.pmr}) o cauzione, ovvero fermo del veicolo ai sensi dell'art. 202, c. 2-quater.`;
+        }
+      }
+
+      document.getElementById('verbaleTextarea').value = testoVerbale;
+    }
+
+    // Avvio iniziale
+    window.addEventListener('DOMContentLoaded', () => {
+      updateNormaLabels();
+      recalculate();
+    });
   </script>
 </body>
 </html>
