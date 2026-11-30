@@ -101,7 +101,7 @@
       <div class="flex items-center justify-between">
         <h2 class="text-xs font-bold uppercase tracking-wider text-blue-400">1. Inquadramento Veicolo e Accertamento</h2>
         <span id="badgeNorma" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-blue-950 text-blue-300 border border-blue-800">
-          Art. 167 c. 2
+          Art. 167/2
         </span>
       </div>
 
@@ -112,12 +112,12 @@
           <button type="button" data-val="gt10" onclick="setVehicleType('gt10')"
             class="seg-btn active p-3 rounded-xl border border-slate-700 bg-slate-900/80 text-left">
             <div class="text-xs font-bold">Isolato &gt; 10 t</div>
-            <div class="text-[11px] opacity-80 mt-0.5">Art. 167 c. 2 / 2-bis (a t)</div>
+            <div class="text-[11px] opacity-80 mt-0.5">Art. 167/2 / 167/2-bis (a t)</div>
           </button>
           <button type="button" data-val="le10" onclick="setVehicleType('le10')"
             class="seg-btn p-3 rounded-xl border border-slate-700 bg-slate-900/80 text-left">
             <div class="text-xs font-bold">Isolato &le; 10 t</div>
-            <div class="text-[11px] opacity-80 mt-0.5">Art. 167 c. 3 / 3-bis (a %)</div>
+            <div class="text-[11px] opacity-80 mt-0.5">Art. 167/3 / 167/3-bis (a %)</div>
           </button>
           <button type="button" data-val="complesso" onclick="setVehicleType('complesso')"
             class="seg-btn p-3 rounded-xl border border-slate-700 bg-slate-900/80 text-left">
@@ -223,7 +223,7 @@
           <div>
             <div class="text-xs font-bold text-emerald-400">Alimentazione Alternativa + ESC</div>
             <div id="ecoSubtext" class="text-[11px] text-slate-400 mt-0.5">
-              Metano, GPL, elettrica o ibrida + controllo stabilità: <strong class="text-slate-200">+1.000 kg (c. 2-bis)</strong>
+              Metano, GPL, elettrica o ibrida + controllo stabilità: <strong class="text-slate-200">+1.000 kg (Art. 167/2-bis)</strong>
             </div>
           </div>
           <div class="flex rounded-xl bg-slate-950 p-1 border border-slate-800 shrink-0">
@@ -297,7 +297,7 @@
               class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-white focus:outline-none focus:border-blue-500" />
           </div>
           <div id="optAlimBox" class="hidden">
-            <label class="block text-emerald-400 mb-1">Tipo alimentazione alternativa (c. 2-bis / c. 3-bis / c. 5-6)</label>
+            <label class="block text-emerald-400 mb-1">Tipo alimentazione alternativa (Art. 167/2-bis / 3-bis / 5-6)</label>
             <select id="optAlimentazione" onchange="recalculate()"
               class="w-full rounded-lg bg-slate-950 border border-slate-700 px-3 py-2 text-white focus:outline-none focus:border-emerald-500">
               <option value="esclusiva a metano">esclusiva a metano</option>
@@ -348,21 +348,21 @@
               Il sistema applicherà automaticamente gli arrotondamenti ai 100 kg superiori su massa consentita e tolleranza, lasciando esatta l'eccedenza (§ 167.A nota 10).
             </p>
           </div>
-          <div id="errBadgeBox" class="hidden shrink-0 text-right">
-            <span id="errLevelBadge" class="inline-block text-xs font-extrabold px-2.5 py-1 rounded-lg bg-rose-950 text-rose-300 border border-rose-700">
-              IPG
+          <div id="percBadgeBox" class="hidden shrink-0 text-right">
+            <span id="percBadgeValue" class="inline-block text-sm font-extrabold px-3 py-1.5 rounded-xl bg-rose-950 text-rose-300 border border-rose-700 mono-num">
+              0,00%
             </span>
-            <div id="errCodeText" class="text-[11px] font-mono font-bold text-rose-400 mt-0.5">ER 701</div>
+            <div id="percBadgeSub" class="text-[10px] font-semibold text-rose-300/90 mt-1 mono-num">fuori limite</div>
           </div>
         </div>
       </div>
 
       <!-- Griglia Riepilogo Matematico (Stile Sovraccarico+) -->
       <div id="summaryCard" class="hidden card-panel rounded-2xl p-4 space-y-4">
-        <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
+        <div class="flex items-center justify-between border-b border-slate-800 pb-2.5 gap-2">
           <h2 class="text-xs font-bold uppercase tracking-wider text-blue-400">3. Riepilogo Calcolo Legale</h2>
-          <span id="codiceProntuario" class="text-xs font-mono font-bold px-2.5 py-0.5 rounded bg-slate-800 text-amber-300 border border-slate-700">
-            167-01
+          <span id="commaFasciaBadge" class="text-xs font-bold px-2.5 py-0.5 rounded bg-slate-800 text-amber-300 border border-slate-700 text-right">
+            Art. 167/2
           </span>
         </div>
 
@@ -437,7 +437,7 @@
       <div id="verbaleCard" class="hidden card-panel rounded-2xl p-4 space-y-3">
         <div class="flex items-center justify-between gap-2">
           <div>
-            <h2 class="text-xs font-bold uppercase tracking-wider text-blue-400">4. Testo Verbale Pronto (Prontuario)</h2>
+            <h2 class="text-xs font-bold uppercase tracking-wider text-blue-400">4. Testo Verbale Pronto</h2>
             <p class="text-[11px] text-slate-400">Verificare e completare eventuali campi tra parentesi prima della stampa</p>
           </div>
           <button type="button" onclick="copyVerbaleOnly()"
@@ -494,7 +494,7 @@
       </div>
 
       <div class="rounded-xl bg-slate-950/80 border border-slate-800 p-3.5 space-y-1.5 text-xs text-slate-200">
-        <div class="font-bold text-blue-300">1. Soggetti chiamati a rispondere (art. 167 c. 9)</div>
+        <div class="font-bold text-blue-300">1. Soggetti chiamati a rispondere (Art. 167/9)</div>
         <p class="text-slate-300 leading-relaxed">
           Si applica al <strong>proprietario del veicolo</strong> e al <strong>committente di trasporto</strong> eseguito per suo conto esclusivo, con la <strong>stessa sanzione pecuniaria</strong> prevista per il conducente in relazione al comma violato, con richiamo al verbale contestato al conducente.
         </p>
@@ -542,7 +542,7 @@
       complexSubType: 'autotreno', // 'autotreno' | 'autoarticolato'
       catIntl: 'N3',             // 'N1' | 'N2' | 'N3'
       proofSource: 'statica',    // 'statica' (5%) | 'dinamica' (10%) | 'documenti' (5%)
-      ecoBonus: false            // true = c. 2-bis / c. 3-bis / c. 5-6 (motrice >10t alt.)
+      ecoBonus: false            // true = Art. 167/2-bis / 167/3-bis / 167/5-6 (motrice >10t alt.)
     };
 
     function open1679Modal() {
@@ -638,24 +638,25 @@
     }
 
     function copyFullSummary() {
-      const codice = document.getElementById('codiceProntuario').textContent.trim();
+      const etichetta = document.getElementById('commaFasciaBadge').textContent.trim();
       const massa = document.getElementById('outMassaCons').textContent.trim();
       const pesata = document.getElementById('outPesata').textContent.trim();
       const rid = document.getElementById('outRiduzione').textContent.trim();
       const corr = document.getElementById('outMassaCorr').textContent.trim();
       const ecc = document.getElementById('outEccedenza').textContent.trim();
+      const eccPerc = document.getElementById('outEccedenzaPerc').textContent.trim();
       const pmr = document.getElementById('outPMR').textContent.trim();
       const d5 = document.getElementById('out5gg').textContent.trim();
       const pts = document.getElementById('outPunti').textContent.trim();
       const verb = document.getElementById('verbaleTextarea').value.trim();
 
       const full = [
-        `[${codice}]`,
+        `[${etichetta}]`,
         `Massa Consentita: ${massa}`,
         `Pesata: ${pesata}`,
         `Riduzione: ${rid}`,
         `Massa corretta: ${corr}`,
-        `Eccedenza: ${ecc}`,
+        `Eccedenza: ${ecc} (${eccPerc})`,
         `PMR: ${pmr}`,
         `5 giorni: ${d5}`,
         `Punti: ${pts}`,
@@ -767,7 +768,7 @@
       recalculate();
     }
 
-    // Franchigia ecologica (c. 2-bis / c. 3-bis / c. 5-6 motrice >10t alt.)
+    // Franchigia ecologica (Art. 167/2-bis / 167/3-bis / 167/5-6 motrice >10t alt.)
     function setEcoBonus(val) {
       state.ecoBonus = val;
       document.getElementById('btnEcoNo').classList.toggle('active', !val);
@@ -789,14 +790,14 @@
       const ecoSub = document.getElementById('ecoSubtext');
 
       if (state.vehicleType === 'le10') {
-        badge.textContent = state.ecoBonus ? 'Art. 167 c. 3-bis' : 'Art. 167 c. 3';
-        ecoSub.innerHTML = 'Metano, GPL, elettrica o ibrida + controllo stabilità: <strong class="text-slate-200">+10% massa doc. (c. 3-bis)</strong>';
+        badge.textContent = state.ecoBonus ? 'Art. 167/3-bis' : 'Art. 167/3';
+        ecoSub.innerHTML = 'Metano, GPL, elettrica o ibrida + controllo stabilità: <strong class="text-slate-200">+10% massa doc. (Art. 167/3-bis)</strong>';
       } else if (state.vehicleType === 'complesso') {
-        badge.textContent = state.ecoBonus ? 'Art. 167 c. 5-6 (motrice >10t alt.)' : 'Art. 167 c. 5 e c. 6';
+        badge.textContent = state.ecoBonus ? 'Art. 167/5 e 6 (motrice >10t alt.)' : 'Art. 167/5 e 6';
         ecoSub.innerHTML = 'Motrice &gt; 10 t metano, GPL, elettrica o ibrida + ESC: <strong class="text-slate-200">+1.000 kg motrice (nota 31)</strong>';
       } else {
-        badge.textContent = state.ecoBonus ? 'Art. 167 c. 2-bis' : 'Art. 167 c. 2';
-        ecoSub.innerHTML = 'Metano, GPL, elettrica o ibrida + controllo stabilità: <strong class="text-slate-200">+1.000 kg (c. 2-bis)</strong>';
+        badge.textContent = state.ecoBonus ? 'Art. 167/2-bis' : 'Art. 167/2';
+        ecoSub.innerHTML = 'Metano, GPL, elettrica o ibrida + controllo stabilità: <strong class="text-slate-200">+1.000 kg (Art. 167/2-bis)</strong>';
       }
     }
 
@@ -829,18 +830,18 @@
       showToast('Campi azzerati');
     }
 
-    // Calcola livello di gravità § 167.F
+    // Calcola livello di gravità § 167.F (solo per alert operativo)
     function getGravityInfo(cat, ePerc) {
       if (cat === 'N2') {
-        if (ePerc >= 25) return { level: 'IPG', code: 'ER 702', label: 'Infrazione Molto Grave / Grave soglia ≥ 25% (N2)' };
-        if (ePerc >= 15) return { level: 'IMG', code: 'ER 844', label: 'Infrazione Media/Grave 15%–25% (N2)' };
-        if (ePerc >= 5)  return { level: 'IG',  code: 'ER 923', label: 'Infrazione Grave 5%–15% (N2)' };
+        if (ePerc >= 25) return { level: 'IPG', label: 'Infrazione Molto Grave / Grave soglia ≥ 25% (N2)' };
+        if (ePerc >= 15) return { level: 'IMG', label: 'Infrazione Media/Grave 15%–25% (N2)' };
+        if (ePerc >= 5)  return { level: 'IG',  label: 'Infrazione Grave 5%–15% (N2)' };
         return null;
       }
       if (cat === 'N3') {
-        if (ePerc >= 20) return { level: 'IPG', code: 'ER 701', label: 'Superamento m.m.a. ≥ 20% (N3)' };
-        if (ePerc >= 10) return { level: 'IMG', code: 'ER 843', label: 'Superamento m.m.a. 10%–20% (N3)' };
-        if (ePerc >= 5)  return { level: 'IG',  code: 'ER 922', label: 'Superamento m.m.a. 5%–10% (N3)' };
+        if (ePerc >= 20) return { level: 'IPG', label: 'Superamento m.m.a. ≥ 20% (N3)' };
+        if (ePerc >= 10) return { level: 'IMG', label: 'Superamento m.m.a. 10%–20% (N3)' };
+        if (ePerc >= 5)  return { level: 'IG',  label: 'Superamento m.m.a. 5%–10% (N3)' };
         return null;
       }
       return null;
@@ -870,7 +871,7 @@
       const statusTag = document.getElementById('statusTag');
       const statusTitle = document.getElementById('statusTitle');
       const statusDesc = document.getElementById('statusDesc');
-      const errBadgeBox = document.getElementById('errBadgeBox');
+      const percBadgeBox = document.getElementById('percBadgeBox');
       const summaryCard = document.getElementById('summaryCard');
       const verbaleCard = document.getElementById('verbaleCard');
 
@@ -880,7 +881,7 @@
         statusTag.textContent = 'In attesa di dati';
         statusTitle.textContent = 'Inserisci Massa Consentita e Pesata';
         statusDesc.textContent = 'Il sistema applicherà automaticamente gli arrotondamenti ai 100 kg superiori su massa consentita e tolleranza, lasciando esatta l\'eccedenza (§ 167.A nota 10).';
-        errBadgeBox.classList.add('hidden');
+        percBadgeBox.classList.add('hidden');
         summaryCard.classList.add('hidden');
         verbaleCard.classList.add('hidden');
         return;
@@ -920,10 +921,10 @@
         statusTag.textContent = 'Esito Regolare — Nessun Sovraccarico';
         statusTitle.textContent = 'Massa utile entro i limiti consentiti (M ≤ m₁)';
         statusDesc.textContent = `La massa utile accertata (${fmtTon(M)}) non supera la massa di riferimento (${fmtTon(m1)}). Nessuna violazione dell'art. 167 C.d.S.`;
-        errBadgeBox.classList.add('hidden');
+        percBadgeBox.classList.add('hidden');
         document.getElementById('outEccedenza').textContent = '0 kg (Regolare)';
         document.getElementById('outEccedenzaPerc').textContent = '0,00%';
-        document.getElementById('codiceProntuario').textContent = 'REGOLARE';
+        document.getElementById('commaFasciaBadge').textContent = 'REGOLARE';
         document.getElementById('fineAmountsBox').classList.add('hidden');
         document.getElementById('operationalAlerts').innerHTML = '';
         verbaleCard.classList.add('hidden');
@@ -932,35 +933,35 @@
 
       document.getElementById('fineAmountsBox').classList.remove('hidden');
       verbaleCard.classList.remove('hidden');
-      document.getElementById('outEccedenza').textContent = `${fmtKg(E)} (${fmtTon(E)})`;
-      document.getElementById('outEccedenzaPerc').textContent = `${fmtPerc(ePercOnM)} su m`;
 
       let fasciaIndex = 1;
-      let codicePront = '';
+      let commaLabel = '';
+      let fasciaLabel = '';
       let puntiVal = '1';
 
       if (state.vehicleType === 'le10') {
+        commaLabel = state.ecoBonus ? 'Art. 167/3-bis' : 'Art. 167/3';
         if (ePercOnM <= 5) {
           fasciaIndex = 1;
-          codicePront = state.ecoBonus ? 'c. 3-bis (≤ 5%)' : '167-10 (≤ 5%)';
+          fasciaLabel = '≤ 5%';
         } else if (ePercOnM <= 10) {
           fasciaIndex = 2;
-          codicePront = state.ecoBonus ? 'c. 3-bis (>5% ≤10%)' : '167-11 (>5% ≤10%)';
+          fasciaLabel = '5-10%';
         } else if (ePercOnM <= 15) {
           fasciaIndex = 2;
-          codicePront = state.ecoBonus ? 'c. 3-bis (>10% ≤15%)' : '167-12 (>10% ≤15%)';
+          fasciaLabel = '10-15%';
         } else if (ePercOnM <= 20) {
           fasciaIndex = 3;
-          codicePront = state.ecoBonus ? 'c. 3-bis (>15% ≤20%)' : '167-13 (>15% ≤20%)';
+          fasciaLabel = '15-20%';
         } else if (ePercOnM <= 25) {
           fasciaIndex = 3;
-          codicePront = state.ecoBonus ? 'c. 3-bis (>20% ≤25%)' : '167-14 (>20% ≤25%)';
+          fasciaLabel = '20-25%';
         } else if (ePercOnM <= 30) {
           fasciaIndex = 4;
-          codicePront = state.ecoBonus ? 'c. 3-bis (>25% ≤30%)' : '167-15 (>25% ≤30%)';
+          fasciaLabel = '25-30%';
         } else {
           fasciaIndex = 4;
-          codicePront = state.ecoBonus ? 'c. 3-bis (> 30%)' : '167-16 (> 30%)';
+          fasciaLabel = '> 30%';
         }
 
         if (ePercOnM <= 10) puntiVal = '1';
@@ -968,29 +969,33 @@
         else if (ePercOnM <= 30) puntiVal = '3';
         else puntiVal = '4';
       } else {
+        if (state.vehicleType === 'complesso') {
+          commaLabel = state.ecoBonus ? 'Art. 167/5 e 6 (motrice >10t alt.)' : 'Art. 167/5 e 6';
+        } else {
+          commaLabel = state.ecoBonus ? 'Art. 167/2-bis' : 'Art. 167/2';
+        }
+
         if (E <= 1000) {
           fasciaIndex = 1;
-          codicePront = state.vehicleType === 'complesso'
-            ? (state.ecoBonus ? 'c. 5-6 alt. >10t (≤ 1 t)' : 'c. 5-6 (≤ 1 t)')
-            : (state.ecoBonus ? 'c. 2-bis (≤ 1 t)' : '167-01 (≤ 1 t)');
+          fasciaLabel = '≤ 1 t';
         } else if (E <= 2000) {
           fasciaIndex = 2;
-          codicePront = state.vehicleType === 'complesso'
-            ? (state.ecoBonus ? 'c. 5-6 alt. >10t (≤ 2 t)' : 'c. 5-6 (≤ 2 t)')
-            : (state.ecoBonus ? 'c. 2-bis (≤ 2 t)' : '167-02 (≤ 2 t)');
+          fasciaLabel = '≤ 2 t';
         } else if (E <= 3000) {
           fasciaIndex = 3;
-          codicePront = state.vehicleType === 'complesso'
-            ? (state.ecoBonus ? 'c. 5-6 alt. >10t (≤ 3 t)' : 'c. 5-6 (≤ 3 t)')
-            : (state.ecoBonus ? 'c. 2-bis (≤ 3 t)' : '167-03 (≤ 3 t)');
+          fasciaLabel = '≤ 3 t';
         } else {
           fasciaIndex = 4;
-          codicePront = state.vehicleType === 'complesso'
-            ? (state.ecoBonus ? 'c. 5-6 alt. >10t (> 3 t)' : 'c. 5-6 (> 3 t)')
-            : (state.ecoBonus ? 'c. 2-bis (> 3 t)' : '167-04 (> 3 t)');
+          fasciaLabel = '> 3 t';
         }
         puntiVal = String(fasciaIndex);
       }
+
+      const intestazioneCommaFascia = `${commaLabel} (${fasciaLabel})`;
+      const percEsattaStr = fmtPerc(ePercOnM);
+
+      document.getElementById('outEccedenza').textContent = `${fmtKg(E)} (${fmtTon(E)})`;
+      document.getElementById('outEccedenzaPerc').textContent = `${fasciaLabel} • ${percEsattaStr} su m`;
 
       const finesTable = {
         1: { pmr: '€ 42,00',  d5: '€ 29,40',  o60: '€ 86,50',  ed: '€ 42,00 – € 173,00' },
@@ -1000,7 +1005,7 @@
       };
       const fine = finesTable[fasciaIndex];
 
-      document.getElementById('codiceProntuario').textContent = codicePront;
+      document.getElementById('commaFasciaBadge').textContent = intestazioneCommaFascia;
       document.getElementById('out5gg').textContent = fine.d5;
       document.getElementById('outPMR').textContent = fine.pmr;
       document.getElementById('outOltre60').textContent = fine.o60;
@@ -1009,26 +1014,22 @@
 
       statusBanner.className = 'card-panel rounded-2xl p-4 border-l-4 border-l-rose-500';
       statusTag.className = 'text-[11px] font-bold uppercase tracking-wider text-rose-400';
-      statusTag.textContent = `Violazione Accertata • ${codicePront}`;
+      statusTag.textContent = `Violazione Accertata • ${intestazioneCommaFascia}`;
       statusTitle.textContent = `Eccedenza di ${fmtKg(E)} (${fmtTon(E)}) • PMR ${fine.pmr}`;
       statusDesc.textContent = `5 gg: ${fine.d5} • Oltre 60 gg: ${fine.o60} • Punti: ${puntiVal}`;
 
-      const grav = getGravityInfo(state.catIntl, ePercOnM);
-      if (grav) {
-        errBadgeBox.classList.remove('hidden');
-        document.getElementById('errLevelBadge').textContent = grav.level;
-        document.getElementById('errCodeText').textContent = grav.code;
-      } else {
-        errBadgeBox.classList.add('hidden');
-      }
+      percBadgeBox.classList.remove('hidden');
+      document.getElementById('percBadgeValue').textContent = percEsattaStr;
+      document.getElementById('percBadgeSub').textContent = `fuori (${fasciaLabel})`;
 
       // Alert operativi
       const alerts = [];
+      const grav = getGravityInfo(state.catIntl, ePercOnM);
       if (state.vehicleType === 'complesso' && state.ecoBonus) {
         alerts.push(`<div class="rounded-xl bg-emerald-950/50 border border-emerald-700/70 p-3 text-xs text-emerald-200"><strong>Motrice > 10 t alimentazione alternativa (Nota 31):</strong> calcolo separato con franchigia di 1 t applicata alla motrice (non al rimorchio/semirimorchio). Sanzione unica sul complesso.</div>`);
       }
       if (grav) {
-        alerts.push(`<div class="rounded-xl bg-amber-950/50 border border-amber-700/70 p-3 text-xs text-amber-200"><strong>Gravità (§ 167.F):</strong> ${grav.level} (${grav.code}) — ${grav.label}.</div>`);
+        alerts.push(`<div class="rounded-xl bg-amber-950/50 border border-amber-700/70 p-3 text-xs text-amber-200"><strong>Gravità (§ 167.F):</strong> ${grav.level} — ${grav.label}.</div>`);
       }
       if (ePercOnM1 > 5) {
         alerts.push(`<div class="rounded-xl bg-rose-950/50 border border-rose-700/70 p-3 text-xs text-rose-200"><strong>Intimazione riduzione carico (&gt; 5%):</strong> intimare la conduzione in luogo idoneo e il divieto di proseguire fino alla riduzione del carico (art. 650 CP in caso di inottemperanza).</div>`);
@@ -1052,9 +1053,9 @@
       let testoVerbale = '';
       if (state.vehicleType === 'le10') {
         if (state.ecoBonus) {
-          testoVerbale = `Circolava con il veicolo sopra indicato di massa inferiore a (o uguale a) 10 t, ad alimentazione ${optAlim} dotato di controllo elettronico della stabilità, la cui massa complessiva, accertata mediante ${fonteTesto}, considerata la tolleranza del ${tolPercLabel} pari a ${fmtTon(tolKg)}, risultava essere di ${fmtTon(M)} (${fmtKg(M)}), eccedendo così di ${fmtTon(E)} il valore indicato sul documento di circolazione maggiorato del 10%, pari a ${fmtTon(m1)} e dando così luogo a un'eccedenza corrispondente al ${fmtPerc(ePercOnM)} della massa massima ammissibile indicata nel documento di circolazione maggiorato del 10%.`;
+          testoVerbale = `Circolava con il veicolo sopra indicato di massa inferiore a (o uguale a) 10 t, ad alimentazione ${optAlim} dotato di controllo elettronico della stabilità, la cui massa complessiva, accertata mediante ${fonteTesto}, considerata la tolleranza del ${tolPercLabel} pari a ${fmtTon(tolKg)}, risultava essere di ${fmtTon(M)} (${fmtKg(M)}), eccedendo così di ${fmtTon(E)} il valore indicato sul documento di circolazione maggiorato del 10%, pari a ${fmtTon(m1)} e dando così luogo a un'eccedenza corrispondente al ${percEsattaStr} della massa massima ammissibile indicata nel documento di circolazione maggiorato del 10%.`;
         } else {
-          testoVerbale = `Circolava con il veicolo sopra indicato di massa complessiva inferiore a (o uguale a) 10 t, la cui massa complessiva, accertata mediante ${fonteTesto} considerata la tolleranza del ${tolPercLabel}, pari a ${fmtTon(tolKg)}, risultava essere di ${fmtTon(M)} (${fmtKg(M)}) dando così luogo a un'eccedenza corrispondente al ${fmtPerc(ePercOnM)} della massa massima ammissibile indicata nel documento di circolazione (${fmtTon(mRounded)}).`;
+          testoVerbale = `Circolava con il veicolo sopra indicato di massa complessiva inferiore a (o uguale a) 10 t, la cui massa complessiva, accertata mediante ${fonteTesto} considerata la tolleranza del ${tolPercLabel}, pari a ${fmtTon(tolKg)}, risultava essere di ${fmtTon(M)} (${fmtKg(M)}) dando così luogo a un'eccedenza corrispondente al ${percEsattaStr} della massa massima ammissibile indicata nel documento di circolazione (${fmtTon(mRounded)}).`;
         }
       } else if (state.vehicleType === 'complesso') {
         if (state.ecoBonus) {
