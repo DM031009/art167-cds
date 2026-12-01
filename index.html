@@ -81,9 +81,9 @@
           class="text-xs font-bold px-2.5 py-2 rounded-lg bg-blue-950/80 hover:bg-blue-900 text-blue-300 border border-blue-700/70 active:scale-95 transition">
           167/9?
         </button>
-        <button type="button" onclick="loadPresetExample()" title="Carica esempio ufficiale § 167.B5"
-          class="text-xs font-medium px-2.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 active:scale-95 transition">
-          Test §167
+        <button type="button" onclick="open2778Modal()" title="Segnalazione Regione L. 27/1978"
+          class="text-xs font-bold px-2.5 py-2 rounded-lg bg-amber-950/80 hover:bg-amber-900 text-amber-300 border border-amber-700/70 active:scale-95 transition">
+          27/78
         </button>
         <button type="button" onclick="resetForm()" title="Azzera tutti i campi"
           class="text-xs font-medium px-2.5 py-2 rounded-lg bg-slate-800 hover:bg-rose-950/70 text-slate-300 hover:text-rose-300 border border-slate-700 active:scale-95 transition">
@@ -514,14 +514,6 @@
         </ul>
       </div>
 
-      <div class="rounded-xl bg-slate-950/80 border border-slate-800 p-3.5 space-y-1.5 text-xs text-slate-200">
-        <div class="font-bold text-amber-300">3. Segnalazione alla Regione per tasse automobilistiche</div>
-        <p class="text-slate-300 leading-relaxed">
-          Se il carico accertato supera la portata per cui è stata corrisposta la tassa di circolazione (non ricorre se la tassa è corrisposta per portata superiore a 11 t), riportare sul verbale:
-          <em class="text-amber-200">«La seguente violazione comporterà la segnalazione alla Regione per l'applicazione delle eventuali sanzioni previste dal punto 6 della tabella annessa L. 27/1978»</em>.
-        </p>
-      </div>
-
       <!-- Sezione Quiz Nascosta di Default -->
       <div id="quiz1679Panel" class="hidden rounded-xl bg-slate-950/90 border border-blue-800/70 p-3.5 space-y-3.5 text-xs">
         <div class="flex items-center justify-between border-b border-slate-800 pb-2">
@@ -541,9 +533,8 @@
             Parti dalla domanda 1 sul conducente e sul proprietario
           </div>
           <p id="verdictDesc" class="text-xs text-slate-300 leading-relaxed">
-            Il sistema ti indicherà in modo puntuale se fare o meno il secondo verbale al proprietario, al committente o la segnalazione alla Regione.
+            Il sistema ti indicherà in modo puntuale se fare o meno il secondo verbale al proprietario o al committente.
           </p>
-          <div id="verdictExtra" class="hidden pt-1 space-y-2"></div>
         </div>
 
         <!-- Q1: Conducente = Proprietario? -->
@@ -562,7 +553,7 @@
         </div>
 
         <!-- Q2: Forma giuridica del proprietario -->
-        <div id="q2Block" class="space-y-2 pt-2 border-t border-slate-800/80">
+        <div class="space-y-2 pt-2 border-t border-slate-800/80">
           <div class="font-bold text-slate-100">2. Che soggetto / forma giuridica è il proprietario?</div>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
             <button type="button" id="q2Ditta" onclick="setQ2('ditta')"
@@ -581,7 +572,7 @@
         </div>
 
         <!-- Q3: Se società di persone, guida un socio? -->
-        <div id="q3Block" class="space-y-2 pt-2 border-t border-slate-800/80">
+        <div class="space-y-2 pt-2 border-t border-slate-800/80">
           <div class="font-bold text-slate-100">3. Se il proprietario è una società di persone, alla guida c'è un socio?</div>
           <div class="grid grid-cols-2 gap-2">
             <button type="button" id="q3Yes" onclick="setQ3('yes')"
@@ -609,18 +600,91 @@
             </button>
           </div>
         </div>
+      </div>
 
-        <!-- Q5: Regione / Tassa circolazione -->
-        <div class="space-y-2 pt-2 border-t border-slate-800/80">
-          <div class="font-bold text-slate-100">5. Il carico supera la portata della tassa di circolazione (tassa &le; 11 t)?</div>
+      <!-- Invito in fondo: "indeciso?" + "fai il quiz" -->
+      <div class="pt-2 border-t border-slate-800 flex items-center justify-between gap-3">
+        <span class="text-xs font-semibold text-slate-300">indeciso?</span>
+        <button type="button" id="btnToggleQuiz1679" onclick="toggle1679Quiz()"
+          class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 active:scale-95 text-white text-xs font-bold shadow-lg shadow-blue-600/25 transition">
+          fai il quiz
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modale Segnalazione alla Regione L. 27/1978 (Pulsante 27/78) -->
+  <div id="modal2778" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4" onclick="handleBackdrop2778(event)">
+    <div class="w-full max-w-xl max-h-[88vh] overflow-y-auto card-panel rounded-2xl p-4 sm:p-5 space-y-4 border border-amber-700/70">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3 gap-2">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400">Legge 27/1978 • Punto 6 Tabella</span>
+          <h3 class="text-base font-bold text-white mt-0.5">Segnalazione alla Regione</h3>
+        </div>
+        <button type="button" onclick="close2778Modal()"
+          class="text-xs font-bold px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700">
+          Chiudi ✕
+        </button>
+      </div>
+
+      <div class="rounded-xl bg-slate-950/80 border border-slate-800 p-3.5 space-y-1.5 text-xs text-slate-200">
+        <div class="font-bold text-amber-300">Segnalazione alla Regione per tasse automobilistiche</div>
+        <p class="text-slate-300 leading-relaxed">
+          Se il carico accertato supera la portata per cui è stata corrisposta la tassa di circolazione (non ricorre se la tassa è corrisposta per portata superiore a 11 t), riportare sul verbale:
+          <em class="text-amber-200">«La seguente violazione comporterà la segnalazione alla Regione per l'applicazione delle eventuali sanzioni previste dal punto 6 della tabella annessa L. 27/1978»</em>.
+        </p>
+      </div>
+
+      <!-- Sezione Quiz Nascosta di Default -->
+      <div id="quiz2778Panel" class="hidden rounded-xl bg-slate-950/90 border border-amber-700/70 p-3.5 space-y-3.5 text-xs">
+        <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+          <span class="font-bold text-amber-300">Quiz verifica segnalazione Regione (L. 27/1978)</span>
+          <button type="button" onclick="reset2778Quiz()"
+            class="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700">
+            Azzera risposte
+          </button>
+        </div>
+
+        <!-- Esito Dinamico 27/78 -->
+        <div id="quiz2778Verdict" class="rounded-xl bg-slate-900 border border-slate-700 p-3 space-y-2">
+          <div id="verdict2778Badge" class="text-[11px] font-extrabold uppercase tracking-wider text-amber-300">
+            Rispondi ai quesiti per avere l'esito
+          </div>
+          <div id="verdict2778Title" class="text-sm font-bold text-white">
+            Verifica portata tassa di circolazione e carico accertato
+          </div>
+          <p id="verdict2778Desc" class="text-xs text-slate-300 leading-relaxed">
+            Il sistema ti indicherà se devi riportare la dicitura di segnalazione alla Regione sul verbale.
+          </p>
+          <div id="verdict2778Extra" class="hidden pt-1"></div>
+        </div>
+
+        <!-- R1 -->
+        <div class="space-y-2 pt-1">
+          <div class="font-bold text-slate-100">1. La tassa di circolazione è corrisposta per una portata superiore a 11 t?</div>
           <div class="grid grid-cols-2 gap-2">
-            <button type="button" id="q5Yes" onclick="setQ5('yes')"
+            <button type="button" id="r1Yes" onclick="setR1('yes')"
               class="seg-btn py-2 px-3 rounded-lg border border-slate-700 bg-slate-900 text-xs font-bold">
-              SÌ (Segnalare Regione)
+              SÌ (Portata &gt; 11 t)
             </button>
-            <button type="button" id="q5No" onclick="setQ5('no')"
+            <button type="button" id="r1No" onclick="setR1('no')"
               class="seg-btn py-2 px-3 rounded-lg border border-slate-700 bg-slate-900 text-xs font-bold">
-              NO / Tassa &gt; 11 t
+              NO (Portata &le; 11 t)
+            </button>
+          </div>
+        </div>
+
+        <!-- R2 -->
+        <div class="space-y-2 pt-2 border-t border-slate-800/80">
+          <div class="font-bold text-slate-100">2. Il carico accertato supera la portata per cui è stata corrisposta la tassa di circolazione?</div>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" id="r2Yes" onclick="setR2('yes')"
+              class="seg-btn py-2 px-3 rounded-lg border border-slate-700 bg-slate-900 text-xs font-bold">
+              SÌ (Supera la portata tassa)
+            </button>
+            <button type="button" id="r2No" onclick="setR2('no')"
+              class="seg-btn py-2 px-3 rounded-lg border border-slate-700 bg-slate-900 text-xs font-bold">
+              NO (Entro la portata tassa)
             </button>
           </div>
         </div>
@@ -629,7 +693,7 @@
       <!-- Invito in fondo: "indeciso?" + "fai il quiz" -->
       <div class="pt-2 border-t border-slate-800 flex items-center justify-between gap-3">
         <span class="text-xs font-semibold text-slate-300">indeciso?</span>
-        <button type="button" id="btnToggleQuiz1679" onclick="toggle1679Quiz()"
+        <button type="button" id="btnToggleQuiz2778" onclick="toggle2778Quiz()"
           class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 active:scale-95 text-white text-xs font-bold shadow-lg shadow-blue-600/25 transition">
           fai il quiz
         </button>
@@ -666,8 +730,14 @@
       q1: null, // 'yes' (conducente = proprietario) | 'no' (conducente diverso dal proprietario)
       q2: null, // 'ditta' | 'persone' | 'capitali'
       q3: null, // 'yes' (guida un socio) | 'no' (non guida un socio)
-      q4: null, // 'yes' | 'no' (committente)
-      q5: null  // 'yes' | 'no' (regione)
+      q4: null  // 'yes' | 'no' (committente)
+    };
+
+    // Stato questionario 27/78 (Regione)
+    const quiz2778 = {
+      open: false,
+      r1: null, // 'yes' (tassa > 11 t) | 'no' (tassa <= 11 t)
+      r2: null  // 'yes' (carico supera portata tassa) | 'no'
     };
 
     function open1679Modal() {
@@ -684,6 +754,20 @@
       }
     }
 
+    function open2778Modal() {
+      document.getElementById('modal2778').classList.remove('hidden');
+    }
+
+    function close2778Modal() {
+      document.getElementById('modal2778').classList.add('hidden');
+    }
+
+    function handleBackdrop2778(e) {
+      if (e.target && e.target.id === 'modal2778') {
+        close2778Modal();
+      }
+    }
+
     function toggle1679Quiz() {
       quiz1679.open = !quiz1679.open;
       const panel = document.getElementById('quiz1679Panel');
@@ -692,6 +776,18 @@
       btn.textContent = quiz1679.open ? 'nascondi quiz' : 'fai il quiz';
       if (quiz1679.open) {
         evaluate1679Quiz();
+        panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    }
+
+    function toggle2778Quiz() {
+      quiz2778.open = !quiz2778.open;
+      const panel = document.getElementById('quiz2778Panel');
+      const btn = document.getElementById('btnToggleQuiz2778');
+      panel.classList.toggle('hidden', !quiz2778.open);
+      btn.textContent = quiz2778.open ? 'nascondi quiz' : 'fai il quiz';
+      if (quiz2778.open) {
+        evaluate2778Quiz();
         panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       }
     }
@@ -725,23 +821,38 @@
       evaluate1679Quiz();
     }
 
-    function setQ5(val) {
-      quiz1679.q5 = quiz1679.q5 === val ? null : val;
-      document.getElementById('q5Yes').classList.toggle('active', quiz1679.q5 === 'yes');
-      document.getElementById('q5No').classList.toggle('active', quiz1679.q5 === 'no');
-      evaluate1679Quiz();
-    }
-
     function reset1679Quiz() {
       quiz1679.q1 = null;
       quiz1679.q2 = null;
       quiz1679.q3 = null;
       quiz1679.q4 = null;
-      quiz1679.q5 = null;
-      ['q1Yes', 'q1No', 'q2Ditta', 'q2Persone', 'q2Capitali', 'q3Yes', 'q3No', 'q4Yes', 'q4No', 'q5Yes', 'q5No'].forEach(id => {
+      ['q1Yes', 'q1No', 'q2Ditta', 'q2Persone', 'q2Capitali', 'q3Yes', 'q3No', 'q4Yes', 'q4No'].forEach(id => {
         document.getElementById(id).classList.remove('active');
       });
       evaluate1679Quiz();
+    }
+
+    function setR1(val) {
+      quiz2778.r1 = quiz2778.r1 === val ? null : val;
+      document.getElementById('r1Yes').classList.toggle('active', quiz2778.r1 === 'yes');
+      document.getElementById('r1No').classList.toggle('active', quiz2778.r1 === 'no');
+      evaluate2778Quiz();
+    }
+
+    function setR2(val) {
+      quiz2778.r2 = quiz2778.r2 === val ? null : val;
+      document.getElementById('r2Yes').classList.toggle('active', quiz2778.r2 === 'yes');
+      document.getElementById('r2No').classList.toggle('active', quiz2778.r2 === 'no');
+      evaluate2778Quiz();
+    }
+
+    function reset2778Quiz() {
+      quiz2778.r1 = null;
+      quiz2778.r2 = null;
+      ['r1Yes', 'r1No', 'r2Yes', 'r2No'].forEach(id => {
+        document.getElementById(id).classList.remove('active');
+      });
+      evaluate2778Quiz();
     }
 
     function copyRegionePhrase() {
@@ -753,42 +864,28 @@
       const badge = document.getElementById('verdictBadge');
       const title = document.getElementById('verdictTitle');
       const desc = document.getElementById('verdictDesc');
-      const extra = document.getElementById('verdictExtra');
 
-      const { q1, q2, q3, q4, q5 } = quiz1679;
+      const { q1, q2, q3, q4 } = quiz1679;
       const committenteNote = q4 === 'yes'
         ? ' • COMMITTENTE: FARE anche il verbale nei confronti del committente per conto esclusivo, richiamando il verbale al conducente.'
         : '';
-      const regioneHtml = q5 === 'yes'
-        ? `<div class="rounded-lg bg-amber-950/60 border border-amber-700/70 p-2.5 text-[11px] text-amber-200 leading-relaxed space-y-2">
-            <div><strong>Dicitura Regione (tassa circolazione):</strong> «${REGIONE_FRASE}»</div>
-            <button type="button" onclick="copyRegionePhrase()"
-              class="px-2.5 py-1 rounded bg-amber-600 hover:bg-amber-500 text-slate-950 font-bold text-[11px] transition">
-              Copia dicitura Regione
-            </button>
-           </div>`
-        : '';
 
-      if (!q1 && !q2 && !q3 && !q4 && !q5) {
+      if (!q1 && !q2 && !q3 && !q4) {
         box.className = 'rounded-xl bg-slate-900 border border-slate-700 p-3 space-y-1.5';
         badge.className = 'text-[11px] font-extrabold uppercase tracking-wider text-blue-300';
         badge.textContent = 'Rispondi ai quesiti per avere l\'esito';
         title.textContent = 'Parti dalla domanda 1 sul conducente e sul proprietario';
-        desc.textContent = 'Il sistema ti indicherà in modo puntuale se fare o meno il secondo verbale al proprietario, al committente o la segnalazione alla Regione.';
-        extra.classList.add('hidden');
-        extra.innerHTML = '';
+        desc.textContent = 'Il sistema ti indicherà in modo puntuale se fare o meno il secondo verbale al proprietario o al committente.';
         return;
       }
 
-      let doOwnerVerbale = null; // true = fare, false = non fare, null = da completare
+      let doOwnerVerbale = null;
       let reason = '';
 
       if (q1 === 'no') {
-        // Conducente diverso dal proprietario: in via ordinaria va contestato al proprietario ex art. 167/9
         doOwnerVerbale = true;
         reason = 'Il conducente NON è il proprietario: il verbale al proprietario ex art. 167/9 va FATTO (stessa sanzione pecuniaria del comma violato e richiamo al verbale al conducente).';
       } else if (q1 === 'yes') {
-        // Conducente = proprietario: dipende dalla forma giuridica e dall'eventuale socio
         if (q2 === 'ditta') {
           doOwnerVerbale = false;
           reason = 'Guida il proprietario (persona fisica / ditta individuale): NON fare un secondo verbale al proprietario.';
@@ -811,7 +908,6 @@
           reason = 'Il conducente coincide con il proprietario: seleziona alla domanda 2 la forma giuridica del proprietario.';
         }
       } else {
-        // Q1 non ancora compilata
         if (q2 === 'capitali') {
           doOwnerVerbale = true;
           reason = 'Per società di capitali o cooperative (S.A.P.A., S.P.A., S.R.L., Coop. p.a.) il verbale al proprietario va sempre redatto (conferma anche la domanda 1).';
@@ -843,14 +939,79 @@
         title.textContent = q4 === 'yes' ? 'Valutazione proprietario in corso • Committente: SÌ' : 'Completa le domande per l\'esito sul proprietario';
         desc.textContent = reason + committenteNote;
       }
+    }
 
-      if (regioneHtml) {
-        extra.classList.remove('hidden');
-        extra.innerHTML = regioneHtml;
-      } else {
+    function evaluate2778Quiz() {
+      const box = document.getElementById('quiz2778Verdict');
+      const badge = document.getElementById('verdict2778Badge');
+      const title = document.getElementById('verdict2778Title');
+      const desc = document.getElementById('verdict2778Desc');
+      const extra = document.getElementById('verdict2778Extra');
+
+      const { r1, r2 } = quiz2778;
+
+      if (!r1 && !r2) {
+        box.className = 'rounded-xl bg-slate-900 border border-slate-700 p-3 space-y-2';
+        badge.className = 'text-[11px] font-extrabold uppercase tracking-wider text-amber-300';
+        badge.textContent = 'Rispondi ai quesiti per avere l\'esito';
+        title.textContent = 'Verifica portata tassa di circolazione e carico accertato';
+        desc.textContent = 'Il sistema ti indicherà se devi riportare la dicitura di segnalazione alla Regione sul verbale.';
         extra.classList.add('hidden');
         extra.innerHTML = '';
+        return;
       }
+
+      if (r1 === 'yes') {
+        box.className = 'rounded-xl bg-rose-950/50 border border-rose-700/80 p-3 space-y-2';
+        badge.className = 'text-[11px] font-extrabold uppercase tracking-wider text-rose-300';
+        badge.textContent = 'Esito: NON RICORRE LA SEGNALAZIONE';
+        title.textContent = 'Nessuna segnalazione alla Regione';
+        desc.textContent = 'La segnalazione alla Regione non ricorre se la tassa di circolazione è stata corrisposta per una portata superiore a 11 t.';
+        extra.classList.add('hidden');
+        extra.innerHTML = '';
+        return;
+      }
+
+      if (r2 === 'no') {
+        box.className = 'rounded-xl bg-rose-950/50 border border-rose-700/80 p-3 space-y-2';
+        badge.className = 'text-[11px] font-extrabold uppercase tracking-wider text-rose-300';
+        badge.textContent = 'Esito: NON RICORRE LA SEGNALAZIONE';
+        title.textContent = 'Nessuna segnalazione alla Regione';
+        desc.textContent = 'Il carico accertato non supera la portata per cui è stata corrisposta la tassa di circolazione.';
+        extra.classList.add('hidden');
+        extra.innerHTML = '';
+        return;
+      }
+
+      if (r1 === 'no' && r2 === 'yes') {
+        box.className = 'rounded-xl bg-emerald-950/50 border border-emerald-700/80 p-3 space-y-2';
+        badge.className = 'text-[11px] font-extrabold uppercase tracking-wider text-emerald-300';
+        badge.textContent = 'Esito: RIPORTARE DICITURA SUL VERBALE';
+        title.textContent = 'Segnalazione alla Regione dovuta (L. 27/1978)';
+        desc.textContent = 'Poiché la tassa di circolazione è corrisposta per portata ≤ 11 t e il carico accertato la supera, riportare sul verbale la seguente dicitura:';
+        extra.classList.remove('hidden');
+        extra.innerHTML = `
+          <div class="rounded-lg bg-amber-950/60 border border-amber-700/70 p-2.5 text-[11px] text-amber-200 leading-relaxed space-y-2">
+            <div>«${REGIONE_FRASE}»</div>
+            <button type="button" onclick="copyRegionePhrase()"
+              class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-[11px] transition">
+              Copia dicitura Regione
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      // Solo una delle due risposte selezionata
+      box.className = 'rounded-xl bg-blue-950/40 border border-blue-700/70 p-3 space-y-2';
+      badge.className = 'text-[11px] font-extrabold uppercase tracking-wider text-blue-300';
+      badge.textContent = 'Verifica in corso';
+      title.textContent = r1 === 'no' ? 'Completa la domanda 2 sul carico accertato' : 'Completa la domanda 1 sulla portata della tassa';
+      desc.textContent = r1 === 'no'
+        ? 'Hai indicato tassa corrisposta per portata ≤ 11 t: conferma al punto 2 se il carico accertato supera tale portata.'
+        : 'Hai indicato che il carico supera la portata della tassa: conferma al punto 1 che la tassa non sia corrisposta per portata superiore a 11 t.';
+      extra.classList.add('hidden');
+      extra.innerHTML = '';
     }
 
     // Arrotonda sempre ai 100 kg superiori (§ 167.A nota 6 e nota 10)
@@ -1093,18 +1254,6 @@
         badge.textContent = state.ecoBonus ? 'Art. 167/2-bis' : 'Art. 167/2';
         ecoSub.innerHTML = 'Metano, GPL, elettrica o ibrida + controllo stabilità: <strong class="text-slate-200">+1.000 kg (Art. 167/2-bis)</strong>';
       }
-    }
-
-    // Carica esempio ufficiale del prontuario (§ 167.B5)
-    function loadPresetExample() {
-      setVehicleType('gt10');
-      setProofSource('statica');
-      setEcoBonus(false);
-      setCatIntl('N3');
-      document.getElementById('inputMassa').value = '27000';
-      document.getElementById('inputPesata').value = '31000';
-      recalculate();
-      showToast('Caricato esempio § 167.B5 (27 t / 31 t)');
     }
 
     // Azzera form
